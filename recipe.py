@@ -1,0 +1,53 @@
+"""Create a reviewable recipe from a documented single-container web app."""
+import argparse
+import json
+from pathlib import Path
+import sys
+
+from catalog import plan, registry, require_supported
+
+
+def recipe(args):
+    folders = []
+    for spec in args.folder:
+        name, separator, target = spec.partition("=")
+        if not separator:
+            raise ValueError("use --folder managed-name=/container/path")
+        folders.append({"name": name, "target": target})
+    image = {"repository": args.repository, "version": args.version,
+             "architectures": ["amd64"], "digest": "sha256:" + "0" * 64}
+    app = {"schemaVersion": 1, "id": args.id, "name": args.name, "description": args.description,
+           "source": args.source, "setup": args.setup, "image": image,
+           "web": {"port": args.port, "protocol": "http"}, "folders": folders,
+           "settings": [], "secrets": [], "probe": args.probe}
+    # Validate the repository and tag before constructing a registry URL.
+    plan(app)
+    metadata = registry(image)
+    image["digest"] = metadata["digest"]
+    image["architectures"] = sorted({item["architecture"] for item in metadata["images"]
+                                     if item["os"] == "linux" and item["architecture"] in ("amd64", "arm64")
+                                     and item.get("status", "active") == "active"})
+    require_supported(app)
+    return app
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    for key in ("id", "name", "description", "source", "setup", "repository", "version"):
+        parser.add_argument("--" + key, required=True)
+    parser.add_argument("--port", required=True, type=int, help="container HTTP port")
+    parser.add_argument("--folder", action="append", default=[], help="managed-name=/container/path")
+    parser.add_argument("--probe", default="/")
+    parser.add_argument("--output", type=Path, required=True, help="new JSON file, never overwritten")
+    args = parser.parse_args()
+    app = recipe(args)
+    with args.output.open("x", encoding="utf-8") as output:
+        output.write(json.dumps(app, indent=2, ensure_ascii=False) + "\n")
+    print(json.dumps(plan(app), indent=2))
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (KeyError, ValueError, OSError) as error:
+        sys.exit(f"Could not create recipe: {error}")

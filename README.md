@@ -1,0 +1,37 @@
+# Autark community catalog
+
+Choose a recipe for a homelab app, propose one for everyone, or keep a Custom recipe on your own server. A recipe describes a single HTTP container. It cannot supply a command, Docker Compose file, host path, secret or public binding. Autark CE reviews the plan locally and asks the owner before queueing an install.
+
+**Community · Use at your own risk.** A signature identifies a release publisher. It cannot prove that an image is safe or that login, startup, remote access, updates or recovery work. Keep independent backups. No recipe here is Autark Verified.
+
+## First recipes
+
+| Recipe | First use | Host considerations |
+| --- | --- | --- |
+| [IT-Tools](apps/it-tools/manifest.json) | Format text or convert data in a browser | Avoid pasting sensitive data into an untrusted deployment. |
+| [Adminer](apps/adminer/manifest.json) | Connect to an existing database | Bring reachable database details and credentials at login. No database is installed. |
+| [draw.io](apps/drawio/manifest.json) | Create a diagram and save it to your device | No server document storage is configured. |
+| [OpenSpeedTest](apps/openspeedtest/manifest.json) | Measure the path from your browser to the app | A tunnel or proxy changes the result. Tests can saturate the link. |
+
+These initial recipes have no persistent mounts. All target Linux AMD64 and ARM64. Their image metadata and plans have been checked. Runtime behavior remains untested. The default Autark beta continues to show its bundled apps. A development build with the recipe reader and explicit host approval is required.
+
+## Try the example
+
+Use Python 3.10 or newer and OpenSSL 3. Work in a virtual environment.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests
+python catalog.py
+python catalog.py --online --preview it-tools
+```
+
+The online check compares tags, digests and Linux architectures with Docker Hub. CI runs that check and prints all review plans. None of these commands pull or execute images. Core chooses an available host port and binds the dashboard to loopback. Use the approved port when connecting through a server tunnel.
+
+- [Create a private app or publish a signed release](OPERATIONS.md)
+- [Contribute and maintain a recipe](CONTRIBUTING.md)
+- [Version 1 schema](manifest.schema.json) and [tested rejection cases](tests/test_catalog.py)
+
+Report recipe issues here with the app ID, version and redacted error. For setup and app behavior use the upstream links in the recipe. Report Autark installation defects to Core. For sensitive issues follow [Autark's private reporting guidance](https://github.com/autark-labs/autark-os/blob/main/SECURITY.md).
