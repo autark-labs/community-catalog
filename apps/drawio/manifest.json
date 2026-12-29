@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "drawio",
+  "name": "draw.io",
+  "description": "Create network maps and other diagrams. Save diagrams to your device. The server has no managed document folder.",
+  "source": "https://github.com/jgraph/drawio",
+  "setup": "https://github.com/jgraph/docker-drawio",
+  "image": {
+    "repository": "jgraph/drawio",
+    "version": "33.0.9",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "digest": "sha256:cd0eb69925067802fb74735e7730a6d5044f5d6c0405901061981c8617d51626"
+  },
+  "web": {
+    "port": 8080,
+    "protocol": "http"
+  },
+  "folders": [],
+  "settings": [],
+  "secrets": [],
+  "probe": "/"
+}
