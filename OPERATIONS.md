@@ -1,6 +1,14 @@
 # Owner and maintainer guide
 
-This pilot uses local snapshots. You need a CE build with the recipe reader. The default beta does not subscribe to a catalog. There is no web upload, automatic refresh or automatic installation. Changes to service configuration take effect at the next Autark backend start. Review the generated plan and upstream documentation before approving a release or private snapshot.
+The controlled beta defaults to bundled apps. Use a CE build with hosted catalog support for automatic refresh, or approve an individual snapshot manually. Neither mode starts apps or updates installed containers automatically.
+
+## Subscribe to signed updates
+
+1. Set `AUTARK_CATALOG_COMMUNITY_ENABLED=true` in the backend service environment and restart the backend. Leave `AUTARK_CATALOG_COMMUNITY_FILE` unset. A configured local file takes precedence.
+2. Open Discover and choose **All apps**. Look for the Community source. The header shows the release status and expiry. Review any permission changes in the install plan before approving.
+3. The server checks the [latest release asset](https://github.com/autark-labs/community-catalog/releases/latest/download/community.snapshot) on startup and hourly via HTTPS. Core includes the publisher verification key. Each release is a complete signed snapshot. New versions are checked before an atomic cache replacement. Earlier revisions and different content under an existing revision are rejected.
+4. If downloading or verifying an update fails, the last trusted copy remains usable until expiry. Expiry blocks new Community installs. A revoked or removed listing disappears when a replacement is applied. Existing apps and their saved definitions stay in My Apps. Custom recipes have separate approval.
+5. To stop subscribing, remove the setting and restart the backend. No installed apps are removed.
 
 ## Create your own app
 
@@ -35,9 +43,13 @@ python publish.py --key "$work/test.pem" --revision 1 --days 30 \
   --output "$work/community.snapshot"
 ```
 
-Keep the private key private. Only the snapshot is a release asset. Use a new positive revision each time, even to refresh the expiry. To revoke an app, remove its recipe first and pass `--revoke app-id` on the replacement release. Include previous withdrawals when relevant and never reuse retired IDs. Send the new revision to owners. Offline appliances learn of withdrawals only when the owner replaces the file or their existing release expires.
+For publication, sign a clean, reviewed commit after its checks pass. Use the authorized release key, never the temporary rehearsal key. Create a GitHub release tagged `catalog-<revision>` at the reviewed commit with the single asset `community.snapshot`. Verify the upload digest before marking the release latest. Download the latest asset and check its digest and acceptance in CE. Renew before the signed expiry. Changing the publisher key requires distributing the replacement verification key to Core independently.
 
-Configure the following backend environment values independently of any submitted recipe.
+Only the snapshot is a release asset. Use a new positive revision each time, even to refresh the expiry. To revoke an app, remove its recipe first and pass `--revoke app-id` on the replacement release. Include previous withdrawals when relevant and never reuse retired IDs. Offline appliances learn about withdrawals on the next successful refresh. An expired release cannot authorize new installations.
+
+## Pin a local Community snapshot
+
+For a manual deployment, configure the following backend environment values independently of any submitted recipe.
 
 | Variable | Source |
 | --- | --- |
@@ -49,6 +61,6 @@ The signature covers the exact payload bytes. The version 1 payload contains a r
 
 ## Review in Discover
 
-After the next backend start, open Discover, select the recipe and check the source, image, storage and local port. Accept the permissions to queue it. Changed plans need fresh approval. An invalid source is skipped at startup. Check the backend log and verify the path, revision, expiry and trust settings. Replacing or removing a snapshot at runtime blocks new approvals from its old contents. Restart the backend to reload listings. Removing a listing leaves installed copies and their saved definitions available to My Apps.
+After the next backend start, open Discover, select the recipe and check the source, image, storage and local port. Accept the permissions to queue it. Changed plans need fresh approval. An invalid manual source is skipped at startup. Check the backend log and verify the path, revision, expiry and trust settings. Replacing or removing a snapshot at runtime blocks new approvals from its old contents. Restart the backend to reload manually selected listings. Removing a listing leaves installed copies and their saved definitions available to My Apps.
 
 The dashboard is local to the server. To view it from a laptop with authorized SSH access, forward the displayed server port to an unused laptop port. For example, if the approved port were 21900, run `ssh -N -L 127.0.0.1:8090:127.0.0.1:21900 user@server` and open `http://127.0.0.1:8090`. Close the tunnel when finished. An app may require further setup. Export container-only data before removal. Managed folders stay on disk without an automatic checkpoint.

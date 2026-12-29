@@ -4,16 +4,21 @@ Choose a recipe for a homelab app, propose one for everyone, or keep a Custom re
 
 **Community · Use at your own risk.** A signature identifies a release publisher. It cannot prove that an image is safe or that login, startup, remote access, updates or recovery work. Keep independent backups. No recipe here is Autark Verified.
 
+## Use the published catalog
+
+On a compatible CE build, set `AUTARK_CATALOG_COMMUNITY_ENABLED=true` in the backend service environment and restart the backend. Discover checks the [latest signed release](https://github.com/autark-labs/community-catalog/releases/latest) in the background. Select **All apps** and look for Community recipes. Nothing installs automatically. See [update and offline behavior](OPERATIONS.md#subscribe-to-signed-updates).
+
 ## First recipes
 
 | Recipe | First use | Host considerations |
 | --- | --- | --- |
+| [Homebox](apps/homebox/manifest.json) | Register an account and inventory household items | Registration is open by default. Keep the app private and back up the managed inventory folder. |
 | [IT-Tools](apps/it-tools/manifest.json) | Format text or convert data in a browser | Avoid pasting sensitive data into an untrusted deployment. |
 | [Adminer](apps/adminer/manifest.json) | Connect to an existing database | Bring reachable database details and credentials at login. No database is installed. |
 | [draw.io](apps/drawio/manifest.json) | Create a diagram and save it to your device | No server document storage is configured. |
 | [OpenSpeedTest](apps/openspeedtest/manifest.json) | Measure the path from your browser to the app | A tunnel or proxy changes the result. Tests can saturate the link. |
 
-These initial recipes have no persistent mounts. All target Linux AMD64 and ARM64. Their image metadata and plans have been checked. Runtime behavior remains untested. The default Autark beta continues to show its bundled apps. A development build with the recipe reader and explicit host approval is required.
+Homebox uses a managed inventory folder at `/data`. The other four recipes declare no persistent mounts. All target Linux AMD64 and ARM64. Their image metadata and plans have been checked. Runtime behavior remains untested. The default Autark beta continues to show its bundled apps. A development build with the recipe reader and explicit host approval is required.
 
 ## Try the example
 
