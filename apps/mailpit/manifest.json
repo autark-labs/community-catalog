@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "settings": [],
+  "secrets": [],
+  "id": "mailpit",
+  "name": "Mailpit",
+  "description": "Preview test emails sent through the HTTP API at /api/v1/send. Only the web UI and API are exposed. SMTP is unavailable and messages are temporary.",
+  "probe": "/readyz",
+  "source": "https://github.com/axllent/mailpit",
+  "setup": "https://github.com/axllent/mailpit#readme",
+  "web": {
+    "port": 8025,
+    "protocol": "http"
+  },
+  "folders": [],
+  "image": {
+    "repository": "axllent/mailpit",
+    "version": "v1.35.1",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "digest": "sha256:1f1a10999bb1ff72519f4d2693b1e08d878dd90f3beeb6abb5ecf1889f960721"
+  }
+}

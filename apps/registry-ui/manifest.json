@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "settings": [],
+  "secrets": [],
+  "id": "registry-ui",
+  "name": "Docker Registry UI",
+  "description": "Browse image repositories and tags. Add an existing registry in the menu. It must allow requests from the browser origin.",
+  "probe": "/",
+  "source": "https://github.com/Joxit/docker-registry-ui",
+  "setup": "https://github.com/Joxit/docker-registry-ui#readme",
+  "web": {
+    "port": 80,
+    "protocol": "http"
+  },
+  "folders": [],
+  "image": {
+    "repository": "joxit/docker-registry-ui",
+    "version": "2.6.0",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "digest": "sha256:bb5956a6b378706f1c3a92c947d0a0c606e280460cd9e37c0198caf46399c839"
+  }
+}

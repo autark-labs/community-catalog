@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "settings": [],
+  "secrets": [],
+  "id": "doocs-md",
+  "name": "Doocs MD",
+  "description": "Format Markdown for publishing using the Chinese-language editor. Save drafts locally and copy formatted content into your publishing tool.",
+  "probe": "/",
+  "source": "https://github.com/doocs/md",
+  "setup": "https://github.com/doocs/md#readme",
+  "web": {
+    "port": 80,
+    "protocol": "http"
+  },
+  "folders": [],
+  "image": {
+    "repository": "doocs/md",
+    "version": "2.1.0",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "digest": "sha256:b63c1e83fa8eec776d6b90a8862bca135eeb5588579079c405deb7c97202bfdd"
+  }
+}

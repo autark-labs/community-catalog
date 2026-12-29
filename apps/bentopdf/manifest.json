@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "settings": [],
+  "secrets": [],
+  "id": "bentopdf",
+  "name": "BentoPDF",
+  "description": "Merge, split and rearrange PDF files in your browser. Download edited documents to your device.",
+  "probe": "/",
+  "source": "https://github.com/alam00000/bentopdf",
+  "setup": "https://www.bentopdf.com/docs/getting-started",
+  "web": {
+    "port": 8080,
+    "protocol": "http"
+  },
+  "folders": [],
+  "image": {
+    "repository": "bentopdfteam/bentopdf-simple",
+    "version": "2.8.12",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "digest": "sha256:f96da8c4a347880b891d66aa2ebfa6b63f76277dafcfcdfa40c8e6b92c59ef44"
+  }
+}

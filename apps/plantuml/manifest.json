@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "settings": [],
+  "secrets": [],
+  "id": "plantuml",
+  "name": "PlantUML Server",
+  "description": "Turn text into diagrams using the web editor or rendering API. Keep diagram sources on your device.",
+  "probe": "/",
+  "source": "https://github.com/plantuml/plantuml-server",
+  "setup": "https://github.com/plantuml/plantuml-server#readme",
+  "web": {
+    "port": 8080,
+    "protocol": "http"
+  },
+  "folders": [],
+  "image": {
+    "repository": "plantuml/plantuml-server",
+    "version": "jetty-v1.2026.10",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "digest": "sha256:3719f4a9b0b061f1aa42d14d130388f831954ca65685d521b6c5b72301e993e6"
+  }
+}

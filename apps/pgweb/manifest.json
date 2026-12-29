@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "settings": [],
+  "secrets": [],
+  "id": "pgweb",
+  "name": "Pgweb",
+  "description": "Browse tables and run SQL against an existing PostgreSQL server. Enter connection details on first use and restrict dashboard access.",
+  "probe": "/",
+  "source": "https://github.com/sosedoff/pgweb",
+  "setup": "https://github.com/sosedoff/pgweb#readme",
+  "web": {
+    "port": 8081,
+    "protocol": "http"
+  },
+  "folders": [],
+  "image": {
+    "repository": "sosedoff/pgweb",
+    "version": "0.17.0",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "digest": "sha256:a5256d416e2e8b92d69a4459058e3eca33a9f075d8325491644411d0bc3bd70b"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "settings": [],
+  "secrets": [],
+  "id": "firefox",
+  "name": "Firefox",
+  "description": "Use a Firefox session hosted on the server. Anyone with access to the web port controls the browser and its saved profile. Keep it private and avoid saving credentials.",
+  "probe": "/",
+  "source": "https://github.com/jlesage/docker-firefox",
+  "setup": "https://github.com/jlesage/docker-firefox#readme",
+  "web": {
+    "port": 5800,
+    "protocol": "http"
+  },
+  "folders": [
+    {
+      "name": "profile",
+      "target": "/config"
+    }
+  ],
+  "image": {
+    "repository": "jlesage/firefox",
+    "version": "v26.12.2",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "digest": "sha256:1a9120b786a1c03521d91fa5977543947a33abe7c03462e40de6f320864610e9"
+  }
+}

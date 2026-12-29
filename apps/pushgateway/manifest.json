@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "settings": [],
+  "secrets": [],
+  "id": "pushgateway",
+  "name": "Prometheus Pushgateway",
+  "description": "Collect metrics from short-lived jobs over HTTP and inspect them in the UI. Metrics are held in memory. Configure a reachable Prometheus scraper separately.",
+  "probe": "/-/healthy",
+  "source": "https://github.com/prometheus/pushgateway",
+  "setup": "https://github.com/prometheus/pushgateway#readme",
+  "web": {
+    "port": 9091,
+    "protocol": "http"
+  },
+  "folders": [],
+  "image": {
+    "repository": "prom/pushgateway",
+    "version": "v1.11.5",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "digest": "sha256:bf6442633f6129d3e3f9861fa14c77bc012d74b33a1dd213d7b458b89ce3cc5d"
+  }
+}

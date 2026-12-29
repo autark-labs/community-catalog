@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "settings": [],
+  "secrets": [],
+  "id": "raneto",
+  "name": "Raneto",
+  "description": "Build a Markdown knowledge base. Change the default login before use. The managed state folder holds configuration and articles.",
+  "probe": "/",
+  "web": {
+    "protocol": "http",
+    "port": 3000
+  },
+  "folders": [
+    {
+      "name": "state",
+      "target": "/config"
+    }
+  ],
+  "source": "https://github.com/linuxserver/docker-raneto",
+  "setup": "https://github.com/linuxserver/docker-raneto#application-setup",
+  "image": {
+    "repository": "linuxserver/raneto",
+    "version": "0.18.1",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "digest": "sha256:cbbd5fde822b5ef5b56af1c0b43a173a983540a14e710113813767dfdfa45b8f"
+  }
+}

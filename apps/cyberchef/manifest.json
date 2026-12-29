@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "settings": [],
+  "secrets": [],
+  "id": "cyberchef",
+  "name": "CyberChef",
+  "description": "Transform text, inspect file formats and convert encodings in a browser. This community image packages GCHQ CyberChef. Keep sensitive inputs private.",
+  "probe": "/",
+  "source": "https://github.com/mpepping/docker-cyberchef",
+  "setup": "https://github.com/mpepping/docker-cyberchef#readme",
+  "web": {
+    "port": 8000,
+    "protocol": "http"
+  },
+  "folders": [],
+  "image": {
+    "repository": "mpepping/cyberchef",
+    "version": "v11.7.0",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "digest": "sha256:a72b062daf98d4a3ccdd2fb7c02c6272f954812dfc9f2be3ee2f34fb3b9bb3d1"
+  }
+}

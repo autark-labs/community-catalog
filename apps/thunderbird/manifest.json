@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "settings": [],
+  "secrets": [],
+  "id": "thunderbird",
+  "name": "Thunderbird",
+  "description": "Connect a mailbox to a server-hosted mail client. The profile persists. Anyone who can reach the desktop can access your session. Use only on a private single-user server.",
+  "probe": "/",
+  "source": "https://github.com/jlesage/docker-thunderbird",
+  "setup": "https://github.com/jlesage/docker-thunderbird#readme",
+  "web": {
+    "port": 5800,
+    "protocol": "http"
+  },
+  "folders": [
+    {
+      "name": "profile",
+      "target": "/config"
+    }
+  ],
+  "image": {
+    "repository": "jlesage/thunderbird",
+    "version": "v26.12.2",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "digest": "sha256:444604986b057cef299d84fc0bbc1376794b948be27fcacd1701459ac4c6095a"
+  }
+}

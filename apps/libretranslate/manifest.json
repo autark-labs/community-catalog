@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "settings": [],
+  "secrets": [],
+  "id": "libretranslate",
+  "name": "LibreTranslate",
+  "description": "Translate text through a web form or API. The first launch downloads language models and can require substantial time, disk space and RAM. Models may download again on replacement.",
+  "probe": "/",
+  "source": "https://github.com/LibreTranslate/LibreTranslate",
+  "setup": "https://github.com/LibreTranslate/LibreTranslate#readme",
+  "web": {
+    "port": 5000,
+    "protocol": "http"
+  },
+  "folders": [],
+  "image": {
+    "repository": "libretranslate/libretranslate",
+    "version": "v1.11.0",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "digest": "sha256:0fc2e45e252c94adb64046e8f21a6635f860bdeceeff1a15283434a7b7f98c30"
+  }
+}

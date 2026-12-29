@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "settings": [],
+  "secrets": [],
+  "id": "linksaver",
+  "name": "go-LinkSaver",
+  "description": "Collect bookmarks in a lightweight web interface. Links are stored in SQLite. Keep the service private.",
+  "probe": "/",
+  "source": "https://github.com/aceberg/go-LinkSaver",
+  "setup": "https://github.com/aceberg/go-LinkSaver#readme",
+  "web": {
+    "port": 8841,
+    "protocol": "http"
+  },
+  "folders": [
+    {
+      "name": "links",
+      "target": "/data/linksaver"
+    }
+  ],
+  "image": {
+    "repository": "aceberg/go-linksaver",
+    "version": "0.3.3",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "digest": "sha256:6c8afd336e7c98a26d864c99ce23d4cb8386bbe3dae23b18308b112a02c788b9"
+  }
+}

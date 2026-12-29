@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "settings": [],
+  "secrets": [],
+  "id": "omni-tools",
+  "name": "OmniTools",
+  "description": "Resize images, edit documents and convert text using a collection of browser utilities. Download results to keep them.",
+  "probe": "/",
+  "source": "https://github.com/iib0011/omni-tools",
+  "setup": "https://github.com/iib0011/omni-tools#readme",
+  "web": {
+    "port": 80,
+    "protocol": "http"
+  },
+  "folders": [],
+  "image": {
+    "repository": "iib0011/omni-tools",
+    "version": "0.7.0",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "digest": "sha256:85f0e052a97326396c753e39de0ef74631c0783999ccca81ebc36262903ec9fa"
+  }
+}

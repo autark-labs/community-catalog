@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "settings": [],
+  "secrets": [],
+  "id": "homelists",
+  "name": "HomeLists",
+  "description": "Count pantry items and household supplies. Lists are kept in a managed SQLite database. Restrict access to trusted users.",
+  "probe": "/",
+  "source": "https://github.com/aceberg/HomeLists",
+  "setup": "https://github.com/aceberg/HomeLists#readme",
+  "web": {
+    "port": 8842,
+    "protocol": "http"
+  },
+  "folders": [
+    {
+      "name": "supplies",
+      "target": "/data/homelists"
+    }
+  ],
+  "image": {
+    "repository": "aceberg/homelists",
+    "version": "1.0.8",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "digest": "sha256:04008692787f30b9455fca5b3b76270707831e3b3c2f7cc9c58866d0b50af7b8"
+  }
+}

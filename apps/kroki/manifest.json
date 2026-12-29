@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "settings": [],
+  "secrets": [],
+  "id": "kroki",
+  "name": "Kroki",
+  "description": "Generate diagrams through an HTTP API. Use bundled renderers such as Graphviz. Engines requiring companion containers are unavailable.",
+  "probe": "/",
+  "source": "https://github.com/yuzutech/kroki",
+  "setup": "https://github.com/yuzutech/kroki#readme",
+  "web": {
+    "port": 8000,
+    "protocol": "http"
+  },
+  "folders": [],
+  "image": {
+    "repository": "yuzutech/kroki",
+    "version": "0.39.0",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "digest": "sha256:e60f29057e7446c709c200671b324903ea042bad8c0603580e7b546d18062a3e"
+  }
+}

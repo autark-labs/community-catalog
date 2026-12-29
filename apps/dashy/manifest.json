@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "settings": [],
+  "secrets": [],
+  "id": "dashy",
+  "name": "Dashy",
+  "description": "Organize service links and widgets in a browser dashboard. Use local saves or export your configuration. Server-side edits can be lost on container replacement.",
+  "probe": "/",
+  "source": "https://github.com/Lissy93/dashy",
+  "setup": "https://github.com/Lissy93/dashy#readme",
+  "web": {
+    "port": 8080,
+    "protocol": "http"
+  },
+  "folders": [],
+  "image": {
+    "repository": "lissy93/dashy",
+    "version": "4.10.17",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "digest": "sha256:1f8a4883304ff5e7d4337c05ed4832b6efc472c296c155cd4cc02cc2096812d9"
+  }
+}

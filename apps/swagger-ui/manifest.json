@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "settings": [],
+  "secrets": [],
+  "id": "swagger-ui",
+  "name": "Swagger UI",
+  "description": "Explore an OpenAPI document and try requests from your browser. Replace the example URL with an API specification that permits browser access.",
+  "probe": "/",
+  "source": "https://github.com/swagger-api/swagger-ui",
+  "setup": "https://github.com/swagger-api/swagger-ui#readme",
+  "web": {
+    "port": 8080,
+    "protocol": "http"
+  },
+  "folders": [],
+  "image": {
+    "repository": "swaggerapi/swagger-ui",
+    "version": "v5.36.0",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "digest": "sha256:a6c9dae9b7bf7aa691ad8cf76574d0a9c3c8ce6e0d3946d6bb55acc36f24c4e5"
+  }
+}

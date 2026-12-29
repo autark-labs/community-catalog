@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "settings": [],
+  "secrets": [],
+  "id": "swagger-editor",
+  "name": "Swagger Editor",
+  "description": "Write and validate OpenAPI definitions in the browser. Import a file or paste a specification and export your edits.",
+  "probe": "/",
+  "source": "https://github.com/swagger-api/swagger-editor",
+  "setup": "https://github.com/swagger-api/swagger-editor#readme",
+  "web": {
+    "port": 8080,
+    "protocol": "http"
+  },
+  "folders": [],
+  "image": {
+    "repository": "swaggerapi/swagger-editor",
+    "version": "v5.11.3",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "digest": "sha256:0d161e29fe89302cdb02cec39e509913538fd1f71d446031bf8361b749dfaad0"
+  }
+}

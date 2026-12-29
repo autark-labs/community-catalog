@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "settings": [],
+  "secrets": [],
+  "id": "inflower",
+  "name": "InFlower",
+  "description": "Track personal income and expenses. Keep the ledger private and back it up independently before relying on it.",
+  "probe": "/",
+  "source": "https://github.com/aceberg/inflower",
+  "setup": "https://github.com/aceberg/inflower#readme",
+  "web": {
+    "port": 8859,
+    "protocol": "http"
+  },
+  "folders": [
+    {
+      "name": "ledger",
+      "target": "/data/inflower"
+    }
+  ],
+  "image": {
+    "repository": "aceberg/inflower",
+    "version": "0.1.3",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "digest": "sha256:a6b4e43eb6deefa67edc066040452dc9d460cdee9467719272d8e755eb0f2563"
+  }
+}

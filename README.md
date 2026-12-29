@@ -6,9 +6,23 @@ Choose a recipe for a homelab app, propose one for everyone, or keep a Custom re
 
 ## Use the published catalog
 
-Use [Autark-OS beta.27 or newer](https://github.com/autark-labs/autark-os/releases/tag/v0.9.1-beta.27) for all five recipes. Follow the [setup guide](https://github.com/autark-labs/autark-os/blob/main/docs/first-run.md#try-community-apps) or set `AUTARK_CATALOG_COMMUNITY_ENABLED=true` in the backend service environment and restart the backend. Discover checks the [latest signed release](https://github.com/autark-labs/community-catalog/releases/latest) in the background. Select **All apps** and look for Community recipes. Nothing installs automatically. See [update and offline behavior](OPERATIONS.md#subscribe-to-signed-updates).
+Use [Autark-OS beta.27 or newer](https://github.com/autark-labs/autark-os/releases/tag/v0.9.1-beta.27) for this catalog. Follow the [setup guide](https://github.com/autark-labs/autark-os/blob/main/docs/first-run.md#try-community-apps) or set `AUTARK_CATALOG_COMMUNITY_ENABLED=true` in the backend service environment and restart the backend. Discover checks the [latest signed release](https://github.com/autark-labs/community-catalog/releases/latest) in the background. Select **All apps** and set **Source** to **Community**. Nothing installs automatically. See [update and offline behavior](OPERATIONS.md#subscribe-to-signed-updates).
 
-## First recipes
+## Browse the 50 recipes in revision 3
+
+For first-use instructions, open a recipe and follow its setup link. All 50 images list Linux AMD64 and ARM64 builds. Nineteen recipes request managed storage. Files outside managed folders can disappear when a container is replaced. Keep browser desktops private, since access to the web port can give someone control of the entire session.
+
+| Use | Recipes |
+| --- | --- |
+| Household and personal records | [Homebox](apps/homebox/manifest.json), [HomeLists](apps/homelists/manifest.json), [Exercise Diary](apps/exercise-diary/manifest.json), [ClickAHabit](apps/clickahabit/manifest.json), [ReDiary](apps/rediary/manifest.json), [InFlower](apps/inflower/manifest.json), [WatchYourNuts](apps/watch-your-nuts/manifest.json) |
+| Dashboards and monitoring | [Dashy](apps/dashy/manifest.json), [Homer](apps/homer/manifest.json), [MiniBoard](apps/miniboard/manifest.json), [SmokePing](apps/smokeping/manifest.json), [LightAlert](apps/lightalert/manifest.json), [InfluxDB](apps/influxdb/manifest.json), [Prometheus Pushgateway](apps/pushgateway/manifest.json), [OpenSpeedTest](apps/openspeedtest/manifest.json) |
+| Documents and collaboration | [BentoPDF](apps/bentopdf/manifest.json), [draw.io](apps/drawio/manifest.json), [Doocs MD](apps/doocs-md/manifest.json), [Etherpad](apps/etherpad/manifest.json), [WBO](apps/wbo/manifest.json), [Raneto](apps/raneto/manifest.json), [LibreTranslate](apps/libretranslate/manifest.json), [FileCodeBox](apps/filecodebox/manifest.json) |
+| Feeds, search and media | [RSSHub](apps/rsshub/manifest.json), [RSS-Bridge](apps/rss-bridge/manifest.json), [SearXNG](apps/searxng/manifest.json), [go-LinkSaver](apps/linksaver/manifest.json), [SyncLounge](apps/synclounge/manifest.json), [VLC](apps/vlc/manifest.json) |
+| Web clients and communication | [Firefox](apps/firefox/manifest.json), [FileZilla](apps/filezilla/manifest.json), [FluffyChat](apps/fluffychat/manifest.json), [Thunderbird](apps/thunderbird/manifest.json), [Shlink Web Client](apps/shlink-web-client/manifest.json) |
+| Development and data | [Adminer](apps/adminer/manifest.json), [Pgweb](apps/pgweb/manifest.json), [Gogs](apps/gogs/manifest.json), [Docker Registry UI](apps/registry-ui/manifest.json), [Mailpit](apps/mailpit/manifest.json), [Swagger Editor](apps/swagger-editor/manifest.json), [Swagger UI](apps/swagger-ui/manifest.json), [Gotenberg](apps/gotenberg/manifest.json), [PlantUML Server](apps/plantuml/manifest.json), [Kroki](apps/kroki/manifest.json) |
+| Browser and HTTP tools | [IT-Tools](apps/it-tools/manifest.json), [OmniTools](apps/omni-tools/manifest.json), [CyberChef](apps/cyberchef/manifest.json), [go-httpbin](apps/httpbin/manifest.json), [Whoami](apps/whoami/manifest.json), [Who-Dat](apps/who-dat/manifest.json) |
+
+## First-use examples
 
 | Recipe | First use | Host considerations |
 | --- | --- | --- |
@@ -20,7 +34,7 @@ Use [Autark-OS beta.27 or newer](https://github.com/autark-labs/autark-os/releas
 
 Homebox uses a managed inventory folder at `/data`. Starting with [revision 2](https://github.com/autark-labs/community-catalog/releases/tag/catalog-2), Core generates and retains its API key pepper. Back up the hidden `.autark-secrets.env` file beside Compose along with the inventory. Preserve any existing pepper when migrating a manual installation. Replacing it invalidates existing API keys.
 
-All five recipes target Linux AMD64 and ARM64. The Debian 12 AMD64 pilot confirmed that Homebox 0.27.1 retained an inventory item and a working API key across restart, removal with data retained, reinstall and a cold VM boot. Recovery from backup and ARM64 runtime behavior remain untested. The other four recipes declare no persistent mounts.
+The Debian 12 AMD64 pilot confirmed that Homebox 0.27.1 retained an inventory item and a working API key across restart, removal with data retained, reinstall and a cold VM boot. Recovery from backup and ARM64 runtime behavior remain untested. The other four examples in the table declare no persistent mounts.
 
 ## Try the example
 

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "settings": [],
+  "secrets": [],
+  "id": "smokeping",
+  "name": "SmokePing",
+  "description": "Graph latency over time. Open /smokeping/smokeping.cgi and edit Targets in managed state for your own hosts. Graph data is retained separately.",
+  "probe": "/smokeping/",
+  "web": {
+    "protocol": "http",
+    "port": 80
+  },
+  "folders": [
+    {
+      "name": "state",
+      "target": "/config"
+    },
+    {
+      "name": "data",
+      "target": "/data"
+    }
+  ],
+  "source": "https://github.com/linuxserver/docker-smokeping",
+  "setup": "https://github.com/linuxserver/docker-smokeping#application-setup",
+  "image": {
+    "repository": "linuxserver/smokeping",
+    "version": "2.9.0",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "digest": "sha256:5a5907841f4a4f5dae037e704f6a9a4483b1db8bf802e99db0c257c7b7ae76c9"
+  }
+}

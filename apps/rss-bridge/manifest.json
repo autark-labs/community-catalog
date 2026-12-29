@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "settings": [],
+  "secrets": [],
+  "id": "rss-bridge",
+  "name": "RSS-Bridge",
+  "description": "Turn web pages into feeds with the enabled bridges. Pick a bridge from the start page. Cache and configuration changes are temporary.",
+  "probe": "/",
+  "source": "https://github.com/RSS-Bridge/rss-bridge",
+  "setup": "https://github.com/RSS-Bridge/rss-bridge#readme",
+  "web": {
+    "port": 80,
+    "protocol": "http"
+  },
+  "folders": [],
+  "image": {
+    "repository": "rssbridge/rss-bridge",
+    "version": "2026-12-19",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "digest": "sha256:ec70ae2da66236338ca5b91c194e0f8b65826de25541306a3d6a760d6eb41c72"
+  }
+}

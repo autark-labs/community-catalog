@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "settings": [],
+  "secrets": [],
+  "id": "wbo",
+  "name": "WBO",
+  "description": "Sketch together on a temporary whiteboard. Anyone with access and the board name can edit it. Export the drawing before replacing or removing the container.",
+  "probe": "/",
+  "source": "https://github.com/lovasoa/whitebophir",
+  "setup": "https://github.com/lovasoa/whitebophir#readme",
+  "web": {
+    "port": 80,
+    "protocol": "http"
+  },
+  "folders": [],
+  "image": {
+    "repository": "lovasoa/wbo",
+    "version": "v2.18.67",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "digest": "sha256:636212f5ffa8adf188907daaf7e40d191fb01ab1163417343eaf59f5f6380aaa"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "settings": [],
+  "secrets": [],
+  "id": "clickahabit",
+  "name": "ClickAHabit",
+  "description": "Track daily habits and counters on a calendar. History stays in the managed habits folder. Keep it private because the app has no login.",
+  "probe": "/",
+  "source": "https://github.com/aceberg/ClickAHabit",
+  "setup": "https://github.com/aceberg/ClickAHabit#readme",
+  "web": {
+    "port": 8852,
+    "protocol": "http"
+  },
+  "folders": [
+    {
+      "name": "habits",
+      "target": "/data/ClickAHabit"
+    }
+  ],
+  "image": {
+    "repository": "aceberg/clickahabit",
+    "version": "0.1.4",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "digest": "sha256:eefdd77c3a2da006e32651929dfba8e6e8fafcc4a535a1383d247a1d1c41c34a"
+  }
+}

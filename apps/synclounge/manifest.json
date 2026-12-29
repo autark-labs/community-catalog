@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "settings": [],
+  "secrets": [],
+  "id": "synclounge",
+  "name": "SyncLounge",
+  "description": "Synchronize Plex playback with friends. Bring your own Plex account and accessible media server. Other viewers need a route to this instance.",
+  "probe": "/",
+  "web": {
+    "protocol": "http",
+    "port": 8088
+  },
+  "folders": [],
+  "source": "https://github.com/linuxserver/docker-synclounge",
+  "setup": "https://github.com/linuxserver/docker-synclounge#application-setup",
+  "image": {
+    "repository": "linuxserver/synclounge",
+    "version": "5.2.35",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "digest": "sha256:a0a053fa426b6ae78d026a195a711d283981beed7c1560ee3353dfc80740c920"
+  }
+}

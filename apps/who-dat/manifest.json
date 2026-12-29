@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "settings": [],
+  "secrets": [],
+  "id": "who-dat",
+  "name": "Who-Dat",
+  "description": "Look up public domain registration data through a local API. Open /docs for examples. Requires outbound connectivity to registration services.",
+  "probe": "/health",
+  "source": "https://github.com/Lissy93/who-dat",
+  "setup": "https://github.com/Lissy93/who-dat#readme",
+  "web": {
+    "port": 8080,
+    "protocol": "http"
+  },
+  "folders": [],
+  "image": {
+    "repository": "lissy93/who-dat",
+    "version": "v2.1.4",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "digest": "sha256:643c032d3a488b37ce014c624689d01c248531e9a04014f64ce1a0e772ca6a4a"
+  }
+}

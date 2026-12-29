@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "settings": [],
+  "secrets": [],
+  "id": "lightalert",
+  "name": "LightAlert",
+  "description": "Track check-ins from scheduled jobs. Configure jobs in the managed folder and arrange access to the local endpoint. Experimental upstream project. Avoid relying on it for critical alerts.",
+  "probe": "/",
+  "source": "https://github.com/aceberg/LightAlert",
+  "setup": "https://github.com/aceberg/LightAlert#readme",
+  "web": {
+    "port": 8846,
+    "protocol": "http"
+  },
+  "folders": [
+    {
+      "name": "checks",
+      "target": "/data/LightAlert"
+    }
+  ],
+  "image": {
+    "repository": "aceberg/lightalert",
+    "version": "0.2.2",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "digest": "sha256:d62b6c526788663404da9fcde657ed2f5d33b2a3cc07f67b426b9b692cb01cd2"
+  }
+}

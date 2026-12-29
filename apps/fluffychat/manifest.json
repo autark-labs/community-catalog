@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "settings": [],
+  "secrets": [],
+  "id": "fluffychat",
+  "name": "FluffyChat",
+  "description": "Connect to an existing Matrix homeserver from a browser. This third-party image serves the web client only. Use a trusted local address and back up your account keys separately.",
+  "probe": "/",
+  "source": "https://github.com/aceberg/my-dockerfiles",
+  "setup": "https://hub.docker.com/r/aceberg/fluffychat",
+  "web": {
+    "port": 80,
+    "protocol": "http"
+  },
+  "folders": [],
+  "image": {
+    "repository": "aceberg/fluffychat",
+    "version": "2.0.0",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "digest": "sha256:427ed5c2c85627d3f764ec89681a22c698f3dc6d5f342dd4b27ed818a6326e58"
+  }
+}

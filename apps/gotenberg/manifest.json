@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "settings": [],
+  "secrets": [],
+  "id": "gotenberg",
+  "name": "Gotenberg",
+  "description": "Convert documents to PDF through the HTTP API. Check /health and submit files with an API client. There is no document library or interactive editor.",
+  "probe": "/health",
+  "source": "https://github.com/gotenberg/gotenberg",
+  "setup": "https://github.com/gotenberg/gotenberg#readme",
+  "web": {
+    "port": 3000,
+    "protocol": "http"
+  },
+  "folders": [],
+  "image": {
+    "repository": "gotenberg/gotenberg",
+    "version": "9.18.0",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "digest": "sha256:6073304b61e6d264ba82e7f4efb0f419f866a15c6986662a0bc6606dd807ac78"
+  }
+}

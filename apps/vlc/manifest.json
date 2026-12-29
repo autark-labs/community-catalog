@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "settings": [],
+  "secrets": [],
+  "id": "vlc",
+  "name": "VLC",
+  "description": "Open network streams in a browser-hosted media player. No host media folders are shared. Preferences persist. Keep the desktop private because it has no login by default.",
+  "probe": "/",
+  "source": "https://github.com/jlesage/docker-vlc",
+  "setup": "https://github.com/jlesage/docker-vlc#readme",
+  "web": {
+    "port": 5800,
+    "protocol": "http"
+  },
+  "folders": [
+    {
+      "name": "profile",
+      "target": "/config"
+    }
+  ],
+  "image": {
+    "repository": "jlesage/vlc",
+    "version": "v26.12.2",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "digest": "sha256:43940e6c271323d55100e0d0f682bfbf96740b09a377c24cfd115df090af06ed"
+  }
+}

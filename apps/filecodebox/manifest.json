@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "settings": [],
+  "secrets": [],
+  "id": "filecodebox",
+  "name": "FileCodeBox",
+  "description": "Share files or text using a pickup code. Change the default admin credentials first and set upload limits. Transfers are stored in the managed files folder.",
+  "probe": "/",
+  "source": "https://github.com/vastsa/FileCodeBox",
+  "setup": "https://hub.docker.com/r/lanol/filecodebox",
+  "web": {
+    "port": 12345,
+    "protocol": "http"
+  },
+  "folders": [
+    {
+      "name": "files",
+      "target": "/app/data"
+    }
+  ],
+  "image": {
+    "repository": "lanol/filecodebox",
+    "version": "2.12.0",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "digest": "sha256:aaec3804a07c04e932fab137e99c05d33bc6a9c7a20895526b937f0a1b12e170"
+  }
+}

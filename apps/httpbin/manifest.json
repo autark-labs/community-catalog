@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "settings": [],
+  "secrets": [],
+  "id": "httpbin",
+  "name": "go-httpbin",
+  "description": "Test HTTP clients with local request inspection, redirects and selectable response codes. Use sample data and omit credentials.",
+  "probe": "/",
+  "source": "https://github.com/mccutchen/go-httpbin",
+  "setup": "https://github.com/mccutchen/go-httpbin#readme",
+  "web": {
+    "port": 8080,
+    "protocol": "http"
+  },
+  "folders": [],
+  "image": {
+    "repository": "mccutchen/go-httpbin",
+    "version": "2.26.0",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "digest": "sha256:873b4fdb27fe7cc66fa12cb9362574e1b0bf31df7ca8a71b2502988327a0b8a4"
+  }
+}

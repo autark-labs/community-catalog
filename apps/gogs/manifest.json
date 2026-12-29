@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "settings": [],
+  "secrets": [],
+  "id": "gogs",
+  "name": "Gogs",
+  "description": "Host Git repositories over HTTP. Choose SQLite in the setup wizard and set the public URL to your access address. Create the admin account immediately. Git over SSH is unavailable.",
+  "probe": "/",
+  "source": "https://github.com/gogs/gogs",
+  "setup": "https://github.com/gogs/gogs#readme",
+  "web": {
+    "port": 3000,
+    "protocol": "http"
+  },
+  "folders": [
+    {
+      "name": "git",
+      "target": "/data"
+    }
+  ],
+  "image": {
+    "repository": "gogs/gogs",
+    "version": "0.14.4",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "digest": "sha256:ad893b78298754fe83010b3fa3cfe6b3f6cf42dfb8944fdb42c9a75e7420056b"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "settings": [],
+  "secrets": [],
+  "id": "miniboard",
+  "name": "MiniBoard",
+  "description": "Create a tabbed dashboard with service links and uptime checks. Automatic Docker discovery is disabled. Add services manually.",
+  "probe": "/",
+  "source": "https://github.com/aceberg/miniboard",
+  "setup": "https://github.com/aceberg/miniboard#readme",
+  "web": {
+    "port": 8849,
+    "protocol": "http"
+  },
+  "folders": [
+    {
+      "name": "dashboard",
+      "target": "/data/miniboard"
+    }
+  ],
+  "image": {
+    "repository": "aceberg/miniboard",
+    "version": "1.2.2",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "digest": "sha256:8e5de7201d2571b99ec42408d73813efb15efd74e3447c4870c925c24db8b90d"
+  }
+}

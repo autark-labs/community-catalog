@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "settings": [],
+  "secrets": [],
+  "id": "rsshub",
+  "name": "RSSHub",
+  "description": "Create RSS feeds from supported web sources. Start with public routes. Routes that need account credentials or a browser service may fail.",
+  "probe": "/healthz",
+  "source": "https://github.com/DIYgod/RSSHub",
+  "setup": "https://github.com/DIYgod/RSSHub#readme",
+  "web": {
+    "port": 1200,
+    "protocol": "http"
+  },
+  "folders": [],
+  "image": {
+    "repository": "diygod/rsshub",
+    "version": "2026-12-29",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "digest": "sha256:d5986ff32a54c8335b5cc7352259295eb41971a0845df8cd98929925419eb9f3"
+  }
+}
