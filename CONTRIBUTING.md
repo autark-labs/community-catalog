@@ -5,13 +5,16 @@
    matches the directory. The custom- prefix is reserved for owner recipes. Include only this file for an app.
 2. Give the app a name, short description, upstream source and upstream setup
    link. Add a public maintainer handle if you are available to help.
-3. Choose an upstream Docker Hub repository and a versioned tag. Record
+3. Choose a public upstream Docker Hub or GHCR repository and a versioned tag. Record
    its exact index digest and only the Linux architectures it provides.
    For the example, inspect [the release metadata](https://hub.docker.com/v2/repositories/corentinth/it-tools/tags/2024.10.22-7ca5933).
    Confirm upstream authorship independently. A digest alone cannot establish it.
 4. Specify one HTTP container port. A probe is an optional path on
    that same app. Describe persistent folders by managed name and container
-   target, for example `{"name":"library","target":"/data"}`. Keep `settings` and `secrets` empty. The draft schema reserves fields for future inputs. The current CE reader rejects nonempty values and HTTPS-only apps. Never submit
+   target, for example `{"name":"library","target":"/data"}`. Keep `secrets` empty. Use
+   `settings: []` unless the app supports the [managed user and timezone](OPERATIONS.md#provider-requirements).
+   Review all requested folders, including optional ones. HTTPS-only apps, arbitrary
+   environment values and additional ports remain unsupported. Never submit
    credentials, private addresses, host paths or local configuration.
    For random app secrets, use the optional `generatedSecrets` list with up to
    eight distinct names matching `[A-Z][A-Z0-9_]*_(SECRET|KEY|PEPPER|TOKEN|PASSWORD)`

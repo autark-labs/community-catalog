@@ -15,6 +15,7 @@
       "type": "object", "additionalProperties": false,
       "required": ["repository", "version", "digest", "architectures"],
       "properties": {
+        "registry": {"const": "ghcr.io"},
         "repository": {"type": "string", "maxLength": 160, "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*/[a-z0-9]+(?:[._-][a-z0-9]+)*$"},
         "version": {"type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9._-]*[0-9][a-zA-Z0-9._-]*$"},
         "digest": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
@@ -35,7 +36,7 @@
         "type": "object", "additionalProperties": false, "required": ["name", "target"],
         "properties": {
           "name": {"$ref": "#/$defs/id"},
-          "target": {"type": "string", "maxLength": 160, "pattern": "^/(?:data|config|app/data|var/lib/[a-zA-Z0-9_-]+)(?:/[a-zA-Z0-9_-]+)*$"}
+          "target": {"type": "string", "maxLength": 160, "pattern": "^/(?:(?:data|config|app/data|var/lib/[a-zA-Z0-9_-]+)(?:/[a-zA-Z0-9_-]+)*|music|books|comics|tv|downloads|attachments)$"}
         }
       }
     },

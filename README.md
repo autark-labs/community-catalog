@@ -49,7 +49,7 @@ python catalog.py
 python catalog.py --online --preview it-tools
 ```
 
-The online check compares tags, digests and Linux architectures with Docker Hub. CI runs that check and prints all review plans. None of these commands pull or execute images. Core chooses an available host port and binds the dashboard to loopback. Use the approved port when connecting through a server tunnel.
+The online check compares tags, digests and Linux architectures with Docker Hub and the GitHub Container Registry. CI runs that check and prints all review plans. None of these commands pull or execute images. Core chooses an available host port and binds the dashboard to loopback. Use the approved port when connecting through a server tunnel.
 
 - [Create a private app or publish a signed release](OPERATIONS.md)
 - [Contribute and maintain a recipe](CONTRIBUTING.md)

@@ -1,11 +1,11 @@
-"""Stage Community drafts from reviewed Docker Hub tags and LinuxServer metadata."""
+"""Stage Community drafts from reviewed Docker Hub or GHCR tags and LinuxServer metadata."""
 import argparse
 import json
 from pathlib import Path
 import sys
 from urllib.request import urlopen
 
-from catalog import ROOT, catalog, unique_keys
+from catalog import MANAGED, ROOT, catalog, unique_keys
 from recipe import pin
 
 LSIO = "https://api.linuxserver.io/api/v1/images?include_config=true"
@@ -21,12 +21,14 @@ def linuxserver(name, images):
         allowed.add("hostname")
     if config.keys() - allowed:
         raise ValueError("additional provider configuration needs review")
-    if any(item.get("optional") is not True for item in config.get("env_vars", [])):
+    required = {item["name"] for item in config.get("env_vars", []) if item.get("optional") is not True}
+    if required and required != set(MANAGED):
         raise ValueError("required environment settings")
     ports = config["ports"]
     if len(ports) != 1 or not ports[0]["internal"].isdecimal() or "https" in ports[0]["desc"].lower():
         raise ValueError("review additional ports or protocol")
-    paths = {"/config": "state", "/data": "data"}
+    paths = {"/config": "state", "/data": "data", "/music": "music", "/books": "books",
+             "/comics": "comics", "/tv": "tv", "/downloads": "downloads", "/attachments": "attachments"}
     folders = []
     for volume in config.get("volumes", []):
         target = volume["path"]
@@ -34,17 +36,21 @@ def linuxserver(name, images):
             raise ValueError("review additional storage")
         folders.append({"name": paths[target], "target": target})
     source = "https://github.com/linuxserver/docker-" + name
-    return dict(web=dict(protocol="http", port=int(ports[0]["internal"])), folders=folders,
-                source=source, setup=source + "#application-setup")
+    result = dict(web=dict(protocol="http", port=int(ports[0]["internal"])), folders=folders,
+                  source=source, setup=source + "#application-setup")
+    if required:
+        result["settings"] = MANAGED
+    return result
 
 
 def draft(spec, images):
     app = dict(spec)
     repository = app.pop("repository")
     version = app.pop("version")
+    registry = app.pop("registry", "docker.io")
     if not isinstance(repository, str) or not isinstance(version, str):
         raise ValueError("expected repository and version strings")
-    if repository.startswith("linuxserver/"):
+    if registry == "docker.io" and repository.startswith("linuxserver/"):
         derived = linuxserver(repository.split("/", 1)[1], images)
         if derived.keys() & app.keys():
             raise ValueError("do not override LinuxServer metadata")
@@ -54,7 +60,7 @@ def draft(spec, images):
     app = {"schemaVersion": 1, "settings": [], "secrets": [], **app}
     if not isinstance(app["id"], str) or app["id"].startswith("custom-"):
         raise ValueError("invalid or reserved ID")
-    app = pin(app, repository, version)
+    app = pin(app, repository, version, registry)
     if "amd64" not in app["image"]["architectures"]:
         raise ValueError("missing Linux AMD64 build")
     return app
@@ -75,7 +81,8 @@ def stage(specs, output):
         try:
             if not isinstance(spec, dict) or spec["id"] in seen:
                 raise ValueError("invalid draft or duplicate ID")
-            if str(spec["repository"]).startswith("linuxserver/") and images is None:
+            if (spec.get("registry", "docker.io") == "docker.io"
+                    and str(spec["repository"]).startswith("linuxserver/") and images is None):
                 with urlopen(LSIO, timeout=20) as response:
                     images = json.load(response)["data"]["repositories"]["linuxserver"]
             app = draft(spec, images)

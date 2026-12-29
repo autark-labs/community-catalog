@@ -26,7 +26,7 @@ python publish.py --custom "$HOME/my-autark-apps/toolbox.json" \
   --output "$HOME/my-autark-apps/owner.snapshot"
 ```
 
-For another program, use its published Docker Hub namespace, repository, numbered tag, Linux image and documented HTTP container port. The helper looks up the immutable digest. Use `--probe /health` only for a documented path. Repeat `--folder state=/data` with distinct managed names and allowed container paths if the application requires persistent folders. Never put a host path or password in the file. CE currently rejects user-supplied environment values and credentials, HTTPS-only services, extra ports, command overrides and multiple containers. An app needing those features requires more work.
+For another program, use its public Docker Hub or GHCR namespace, repository, numbered tag, Linux image and documented HTTP container port. The helper looks up the immutable digest. Use `--probe /health` only for a documented path. Repeat `--folder state=/data` with distinct managed names and allowed container paths if the application requires persistent folders. Never put a host path or password in the file. CE currently rejects user-supplied environment values and credentials, HTTPS-only services, extra ports, command overrides and multiple containers. An app needing those features requires more work.
 
 An app that accepts a random hexadecimal secret can use `--generate-secret HBOX_AUTH_API_KEY_PEPPER` as in the [Homebox recipe](apps/homebox/manifest.json). Repeat the flag for additional names. The recipe stores only names in `generatedSecrets`. Core generates each value locally on first install. It injects the same value on reinstall. Use a Core build with generated secret support before installing this recipe. Older readers skip definitions with this field.
 
@@ -69,9 +69,17 @@ After the next backend start, open Discover, select the recipe and check the sou
 
 The dashboard is local to the server. To view it from a laptop with authorized SSH access, forward the displayed server port to an unused laptop port. For example, if the approved port were 21900, run `ssh -N -L 127.0.0.1:8090:127.0.0.1:21900 user@server` and open `http://127.0.0.1:8090`. Close the tunnel when finished. An app may require further setup. Export container-only data before removal. Managed folders stay on disk without an automatic checkpoint.
 
+## Provider requirements
+
+These options need a Core build with CE20D support. Beta.27 skips recipes that request them. It continues to load compatible entries in the same snapshot.
+
+- **Registry.** Leave `image.registry` absent for Docker Hub. Use `--registry ghcr.io` in the recipe helper to set it to `ghcr.io`. Keep `repository` in `owner/image` form. GHCR requires a public platform index with a numbered tag. The helper checks the digest against the index bytes using an anonymous pull token. No registry credentials or layer downloads are needed.
+- **Managed identity.** Use `--managed-user default` for `"settings": ["PUID", "PGID"]` or `--managed-user utc` for `"settings": ["PUID", "PGID", "TZ"]`. Core supplies user and group 1000 and optionally `Etc/UTC`. Confirm the image honors these settings. They do not guarantee that the entire container runs without root privileges.
+- **Storage.** A managed identity gives new recipe folders to user and group 1000. Anyone using that server account may access their contents. Core blocks reuse of a folder owned by another user. Back up retained data before migrating ownership. Each app has its own folders. The additional container destinations are exactly `/music`, `/books`, `/tv`, `/comics`, `/downloads` and `/attachments`. Choosing the same destination for two apps does not share their data.
+
 ## Stage a provider batch
 
-Use `providers.py` for new public recipes. Choose numbered tags and check the publisher and setup instructions first. All images here come through Docker Hub, including Docker Official Images under `library/`. The tool resolves the digest and active Linux platforms for each selected tag. It requires AMD64 for this expansion. Use the single recipe helper for a private recipe or for an update to an existing ID.
+Use `providers.py` for new public recipes. Choose numbered tags and check the publisher and setup instructions first. The default registry is Docker Hub, including Docker Official Images under `library/`. Use `"registry": "ghcr.io"` on a batch row for a public GHCR image. The tool resolves the digest and active Linux platforms for each selected tag. It requires AMD64 for this expansion. Use the single recipe helper for a private recipe or for an update to an existing ID.
 
 Save a JSON list outside the checkout. This illustrates the input shape with example IDs. Replace the sample values with the actual project details.
 
@@ -95,6 +103,6 @@ work=$(mktemp -d)
 python providers.py ../batch.json "$work/drafts"
 ```
 
-For LinuxServer.io the tool reads the [configuration feed](https://api.linuxserver.io/api/v1/images?include_config=true) and derives the project links, single port and managed folders. Confirm HTTP and the exact tagged version manually against upstream instructions. The feed reflects current configuration. Required environment variables, multiple ports and unfamiliar mounts need separate review. For other publishers, supply the documented web port, folders and links yourself.
+For LinuxServer.io the tool reads the [configuration feed](https://api.linuxserver.io/api/v1/images?include_config=true) and derives the project links, single port and managed folders. Confirm HTTP and the exact tagged version manually against upstream instructions. The feed reflects current configuration. The helper can infer the complete PUID, PGID and TZ set. If a feed omits those names, check the release instructions and request the managed profile explicitly only when documented. Other required inputs, multiple ports and unfamiliar mounts need separate review. For other publishers, supply the documented web port, folders and links yourself.
 
 The output directory must be new and outside `apps/`. Rejections print the row number and give a nonzero exit status. Valid drafts remain available for inspection. Repeated IDs and image digests are skipped. Check against bundled IDs and aliases as well. Review every generated file before copying selected directories into `apps/` and running `python catalog.py --online --plans`. Staging has no signing, publishing or container execution step.

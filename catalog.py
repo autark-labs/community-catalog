@@ -1,9 +1,10 @@
 """Check community data and print review plans. Never pull or run an image."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import sys
-from urllib.request import urlopen
+from urllib.request import HTTPRedirectHandler, Request, build_opener, urlopen
 
 from jsonschema import Draft202012Validator
 
@@ -22,7 +23,38 @@ def unique_keys(pairs):
     return result
 
 
+MANAGED = ["PUID", "PGID", "TZ"]
+DEFAULTS = {"PUID": "1000", "PGID": "1000", "TZ": "Etc/UTC"}
+
+
+def ghcr(repository, version):
+    # Fixed endpoints, anonymous public pull scope. Never forward a token on redirects.
+    class NoRedirect(HTTPRedirectHandler):
+        def redirect_request(self, *args):
+            return None
+
+    client = build_opener(NoRedirect)
+    with client.open(f"https://ghcr.io/token?service=ghcr.io&scope=repository:{repository}:pull", timeout=15) as response:
+        token = json.load(response)["token"]
+    formats = ("application/vnd.oci.image.index.v1+json", "application/vnd.docker.distribution.manifest.list.v2+json")
+    request = Request(f"https://ghcr.io/v2/{repository}/manifests/{version}",
+                      headers={"Authorization": "Bearer " + token, "Accept": ", ".join(formats)})
+    with client.open(request, timeout=15) as response:
+        body = response.read(4 * 1024 * 1024 + 1)
+        digest = "sha256:" + hashlib.sha256(body).hexdigest()
+        if len(body) > 4 * 1024 * 1024 or digest != response.headers.get("Docker-Content-Digest"):
+            raise ValueError("invalid GHCR manifest digest or size")
+    index = json.loads(body)
+    if index.get("mediaType") not in formats:
+        raise ValueError("expected a public GHCR platform index")
+    return {"digest": digest, "images": [m["platform"] for m in index["manifests"] if "platform" in m]}
+
+
 def registry(image):
+    if "registry" in image:
+        if image["registry"] != "ghcr.io":
+            raise ValueError("unsupported registry")
+        return ghcr(image["repository"], image["version"])
     url = f"https://hub.docker.com/v2/repositories/{image['repository']}/tags/{image['version']}"
     with urlopen(url, timeout=15) as response:
         metadata = json.load(response)
@@ -79,12 +111,13 @@ def plan(app):
     return {
         "id": app["id"], "name": app["name"], "source": app["source"], "setup": app["setup"],
         "support": "Community", "warning": "Use at your own risk",
-        "image": f"docker.io/{image['repository']}@{image['digest']}",
+        "image": f"{image.get('registry', 'docker.io')}/{image['repository']}@{image['digest']}",
         "version": image["version"], "architectures": image["architectures"],
         "web": {**app["web"], "bind": "127.0.0.1", "hostPort": "auto"},
         "privileged": False, "network": "bridge", "mounts": mounts,
         "generatedSecrets": generated,
         "settings": app["settings"], "secretReferences": app["secrets"],
+        "managedEnvironment": {key: DEFAULTS[key] for key in app["settings"] if key in DEFAULTS},
         "probe": app.get("probe"), "retainDataOnRemoval": True,
         "capabilities": dict.fromkeys(["login", "remoteAccess", "backup", "restore", "update"], "unknown"),
     }
@@ -93,8 +126,8 @@ def plan(app):
 def require_supported(app):
     """The wider draft schema can describe capabilities not yet available in CE."""
     preview = plan(app)
-    if app["settings"] or app["secrets"] or app["web"]["protocol"] != "http":
-        raise ValueError("CE currently requires HTTP and no user-supplied environment or secret inputs")
+    if app["settings"] not in ([], MANAGED[:2], MANAGED) or app["secrets"] or app["web"]["protocol"] != "http":
+        raise ValueError("CE requires HTTP and only supports managed PUID, PGID and optional TZ")
     if any(f["name"] in {"config", "logs", "compose", "metadata"} for f in app["folders"]):
         raise ValueError("choose a non-reserved managed folder name")
     return preview
@@ -134,7 +167,7 @@ def catalog(root, online=False, *, definitions=None):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--online", action="store_true", help="compare tags and architectures with Docker Hub")
+    parser.add_argument("--online", action="store_true", help="compare tags and architectures with Docker Hub or GHCR")
     parser.add_argument("--preview", metavar="ID", help="print a single review plan")
     parser.add_argument("--plans", action="store_true", help="print every review plan")
     args = parser.parse_args()

@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import sys
 
-from catalog import plan, registry, require_supported
+from catalog import MANAGED, plan, registry, require_supported
 
 
 def recipe(args):
@@ -20,12 +20,16 @@ def recipe(args):
            "settings": [], "secrets": [], "probe": args.probe}
     if args.generate_secret:
         app["generatedSecrets"] = args.generate_secret
-    return pin(app, args.repository, args.version)
+    if args.managed_user:
+        app["settings"] = MANAGED if args.managed_user == "utc" else MANAGED[:2]
+    return pin(app, args.repository, args.version, args.registry)
 
 
-def pin(app, repository, version):
+def pin(app, repository, version, source="docker.io"):
     image = {"repository": repository, "version": version,
              "architectures": ["amd64"], "digest": "sha256:" + "0" * 64}
+    if source != "docker.io":
+        image["registry"] = source
     app = {**app, "image": image}
     # Validate the repository and tag before constructing a registry URL.
     require_supported(app)
@@ -43,6 +47,8 @@ def main():
     for key in ("id", "name", "description", "source", "setup", "repository", "version"):
         parser.add_argument("--" + key, required=True)
     parser.add_argument("--port", required=True, type=int, help="container HTTP port")
+    parser.add_argument("--registry", choices=["docker.io", "ghcr.io"], default="docker.io")
+    parser.add_argument("--managed-user", choices=["default", "utc"], help="PUID and PGID 1000, optionally with UTC")
     parser.add_argument("--folder", action="append", default=[], help="managed-name=/container/path")
     parser.add_argument("--generate-secret", action="append", default=[], metavar="ENV_NAME",
                         help="generate a private random value once on the appliance and retain it on removal")
