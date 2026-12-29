@@ -68,3 +68,33 @@ The signature covers the exact payload bytes. The version 1 payload contains a r
 After the next backend start, open Discover, select the recipe and check the source, image, storage and local port. Accept the permissions to queue it. Changed plans need fresh approval. An invalid manual source is skipped at startup. Check the backend log and verify the path, revision, expiry and trust settings. Replacing or removing a snapshot at runtime blocks new approvals from its old contents. Restart the backend to reload manually selected listings. Removing a listing leaves installed copies and their saved definitions available to My Apps.
 
 The dashboard is local to the server. To view it from a laptop with authorized SSH access, forward the displayed server port to an unused laptop port. For example, if the approved port were 21900, run `ssh -N -L 127.0.0.1:8090:127.0.0.1:21900 user@server` and open `http://127.0.0.1:8090`. Close the tunnel when finished. An app may require further setup. Export container-only data before removal. Managed folders stay on disk without an automatic checkpoint.
+
+## Stage a provider batch
+
+Use `providers.py` for new public recipes. Choose numbered tags and check the publisher and setup instructions first. All images here come through Docker Hub, including Docker Official Images under `library/`. The tool resolves the digest and active Linux platforms for each selected tag. It requires AMD64 for this expansion. Use the single recipe helper for a private recipe or for an update to an existing ID.
+
+Save a JSON list outside the checkout. This illustrates the input shape with example IDs. Replace the sample values with the actual project details.
+
+```json
+[
+  {
+    "id": "example", "name": "Example", "description": "Explain the first visit and storage needs.",
+    "repository": "library/example", "version": "1.2.3",
+    "source": "https://example.org/project", "setup": "https://example.org/setup",
+    "web": {"protocol": "http", "port": 8080}, "folders": [{"name": "state", "target": "/data"}]
+  },
+  {
+    "id": "sample", "name": "Sample", "description": "Explain the first visit and storage needs.",
+    "repository": "linuxserver/sample", "version": "1.2.3"
+  }
+]
+```
+
+```sh
+work=$(mktemp -d)
+python providers.py ../batch.json "$work/drafts"
+```
+
+For LinuxServer.io the tool reads the [configuration feed](https://api.linuxserver.io/api/v1/images?include_config=true) and derives the project links, single port and managed folders. Confirm HTTP and the exact tagged version manually against upstream instructions. The feed reflects current configuration. Required environment variables, multiple ports and unfamiliar mounts need separate review. For other publishers, supply the documented web port, folders and links yourself.
+
+The output directory must be new and outside `apps/`. Rejections print the row number and give a nonzero exit status. Valid drafts remain available for inspection. Repeated IDs and image digests are skipped. Check against bundled IDs and aliases as well. Review every generated file before copying selected directories into `apps/` and running `python catalog.py --online --plans`. Staging has no signing, publishing or container execution step.

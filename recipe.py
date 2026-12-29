@@ -14,16 +14,21 @@ def recipe(args):
         if not separator:
             raise ValueError("use --folder managed-name=/container/path")
         folders.append({"name": name, "target": target})
-    image = {"repository": args.repository, "version": args.version,
-             "architectures": ["amd64"], "digest": "sha256:" + "0" * 64}
     app = {"schemaVersion": 1, "id": args.id, "name": args.name, "description": args.description,
-           "source": args.source, "setup": args.setup, "image": image,
+           "source": args.source, "setup": args.setup,
            "web": {"port": args.port, "protocol": "http"}, "folders": folders,
            "settings": [], "secrets": [], "probe": args.probe}
     if args.generate_secret:
         app["generatedSecrets"] = args.generate_secret
+    return pin(app, args.repository, args.version)
+
+
+def pin(app, repository, version):
+    image = {"repository": repository, "version": version,
+             "architectures": ["amd64"], "digest": "sha256:" + "0" * 64}
+    app = {**app, "image": image}
     # Validate the repository and tag before constructing a registry URL.
-    plan(app)
+    require_supported(app)
     metadata = registry(image)
     image["digest"] = metadata["digest"]
     image["architectures"] = sorted({item["architecture"] for item in metadata["images"]

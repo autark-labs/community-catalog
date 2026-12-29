@@ -23,6 +23,8 @@
    limitations, and list any tests you ran. Startup evidence is welcome.
    No custom login integration, recovery drill or Core patch is required.
 
+For multiple new apps, [stage a provider batch](OPERATIONS.md#stage-a-provider-batch) in a separate directory and review each draft individually.
+
 ## Review and maintenance
 
 Reviewers compare the rendered plan with upstream documentation, including
