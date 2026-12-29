@@ -6,7 +6,7 @@ Choose a recipe for a homelab app, propose one for everyone, or keep a Custom re
 
 ## Use the published catalog
 
-On a compatible CE build, set `AUTARK_CATALOG_COMMUNITY_ENABLED=true` in the backend service environment and restart the backend. Discover checks the [latest signed release](https://github.com/autark-labs/community-catalog/releases/latest) in the background. Select **All apps** and look for Community recipes. Nothing installs automatically. See [update and offline behavior](OPERATIONS.md#subscribe-to-signed-updates).
+Use [Autark-OS beta.27 or newer](https://github.com/autark-labs/autark-os/releases/tag/v0.9.1-beta.27) for all five recipes. Follow the [setup guide](https://github.com/autark-labs/autark-os/blob/main/docs/first-run.md#try-community-apps) or set `AUTARK_CATALOG_COMMUNITY_ENABLED=true` in the backend service environment and restart the backend. Discover checks the [latest signed release](https://github.com/autark-labs/community-catalog/releases/latest) in the background. Select **All apps** and look for Community recipes. Nothing installs automatically. See [update and offline behavior](OPERATIONS.md#subscribe-to-signed-updates).
 
 ## First recipes
 
@@ -18,7 +18,9 @@ On a compatible CE build, set `AUTARK_CATALOG_COMMUNITY_ENABLED=true` in the bac
 | [draw.io](apps/drawio/manifest.json) | Create a diagram and save it to your device | No server document storage is configured. |
 | [OpenSpeedTest](apps/openspeedtest/manifest.json) | Measure the path from your browser to the app | A tunnel or proxy changes the result. Tests can saturate the link. |
 
-Homebox uses a managed inventory folder at `/data`. The other four recipes declare no persistent mounts. All target Linux AMD64 and ARM64. Their image metadata and plans have been checked. Runtime behavior remains untested. The default Autark beta continues to show its bundled apps. A development build with the recipe reader and explicit host approval is required.
+Homebox uses a managed inventory folder at `/data`. Starting with [revision 2](https://github.com/autark-labs/community-catalog/releases/tag/catalog-2), Core generates and retains its API key pepper. Back up the hidden `.autark-secrets.env` file beside Compose along with the inventory. Preserve any existing pepper when migrating a manual installation. Replacing it invalidates existing API keys.
+
+All five recipes target Linux AMD64 and ARM64. The Debian 12 AMD64 pilot confirmed that Homebox 0.27.1 retained an inventory item and a working API key across restart, removal with data retained, reinstall and a cold VM boot. Recovery from backup and ARM64 runtime behavior remain untested. The other four recipes declare no persistent mounts.
 
 ## Try the example
 
