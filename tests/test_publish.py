@@ -23,6 +23,16 @@ class PublicationTests(unittest.TestCase):
             with self.subTest(extra=extra), self.assertRaises(ValueError):
                 require_supported({**self.recipe, **extra})
 
+    def test_generated_secrets_are_names_only(self):
+        homebox = json.loads((ROOT / "apps/homebox/manifest.json").read_bytes())
+        self.assertEqual(require_supported(homebox)["generatedSecrets"], ["HBOX_AUTH_API_KEY_PEPPER"])
+        self.assertEqual(require_supported(self.recipe)["generatedSecrets"], [])
+        for names in (None, ["PATH"], ["LD_PRELOAD"], ["APP_KEY=example"], ["APP_KEY", "APP_KEY"],
+                      ["APP_KEY\n"], ["A" * 61 + "_KEY"], ["a_key"], [{"name": "APP_KEY"}],
+                      [f"APP_{i}_SECRET" for i in range(9)]):
+            with self.subTest(names=names), self.assertRaises(ValueError):
+                require_supported({**self.recipe, "generatedSecrets": names})
+
     def test_signed_bytes_preserve_exact_recipe_and_exclude_withdrawals(self):
         entries = {}
         catalog(ROOT, definitions=entries)

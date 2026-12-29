@@ -13,6 +13,11 @@
    that same app. Describe persistent folders by managed name and container
    target, for example `{"name":"library","target":"/data"}`. Keep `settings` and `secrets` empty. The draft schema reserves fields for future inputs. The current CE reader rejects nonempty values and HTTPS-only apps. Never submit
    credentials, private addresses, host paths or local configuration.
+   For random app secrets, use the optional `generatedSecrets` list with up to
+   eight distinct names matching `[A-Z][A-Z0-9_]*_(SECRET|KEY|PEPPER|TOKEN|PASSWORD)`
+   and at most 64 characters each. Confirm that the app accepts 96 lowercase
+   hex characters. See [Homebox](apps/homebox/manifest.json). Never put a value
+   or a path in this list.
 5. Run the [checks](README.md#try-the-example) with your ID. In the pull
    request, link upstream instructions, explain storage, first use and
    limitations, and list any tests you ran. Startup evidence is welcome.

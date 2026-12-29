@@ -40,7 +40,11 @@
       }
     },
     "settings": {"$ref": "#/$defs/inputs"},
-    "secrets": {"$ref": "#/$defs/inputs"}
+    "secrets": {"$ref": "#/$defs/inputs"},
+    "generatedSecrets": {
+      "type": "array", "maxItems": 8, "uniqueItems": true,
+      "items": {"type": "string", "maxLength": 64, "pattern": "^[A-Z][A-Z0-9_]*_(SECRET|KEY|PEPPER|TOKEN|PASSWORD)$"}
+    }
   },
   "$defs": {
     "id": {"type": "string", "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$", "maxLength": 48},

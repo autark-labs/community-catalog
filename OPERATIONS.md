@@ -26,7 +26,11 @@ python publish.py --custom "$HOME/my-autark-apps/toolbox.json" \
   --output "$HOME/my-autark-apps/owner.snapshot"
 ```
 
-For another program, use its published Docker Hub namespace, repository, numbered tag, Linux image and documented HTTP container port. The helper looks up the immutable digest. Use `--probe /health` only for a documented path. Repeat `--folder state=/data` with distinct managed names and allowed container paths if the application requires persistent folders. Never put a host path or password in the file. CE currently rejects required environment values, secrets, HTTPS-only services, extra ports, command overrides and multiple containers. An app needing those features requires more work.
+For another program, use its published Docker Hub namespace, repository, numbered tag, Linux image and documented HTTP container port. The helper looks up the immutable digest. Use `--probe /health` only for a documented path. Repeat `--folder state=/data` with distinct managed names and allowed container paths if the application requires persistent folders. Never put a host path or password in the file. CE currently rejects user-supplied environment values and credentials, HTTPS-only services, extra ports, command overrides and multiple containers. An app needing those features requires more work.
+
+An app that accepts a random hexadecimal secret can use `--generate-secret HBOX_AUTH_API_KEY_PEPPER` as in the [Homebox recipe](apps/homebox/manifest.json). Repeat the flag for additional names. The recipe stores only names in `generatedSecrets`. Core generates each value locally on first install. It injects the same value on reinstall. Use a Core build with generated secret support before installing this recipe. Older readers skip definitions with this field.
+
+Privately back up `.autark-secrets.env` beside the app's Compose file along with the mounted folders. Restore the original owner and file mode 0600. Never publish it or expanded Docker output. Changing a name, repository or source URL requires migration. Keep the original secrets when moving data. A new pepper invalidates previously issued API keys.
 
 For multiple recipes, pass all their JSON paths after `--custom`. Use distinct IDs beginning with `custom-`. Each snapshot is a complete replacement. The tool never overwrites an existing output. To change a recipe, write a new snapshot, inspect the differences and approve its new hash.
 

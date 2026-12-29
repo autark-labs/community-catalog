@@ -20,6 +20,8 @@ def recipe(args):
            "source": args.source, "setup": args.setup, "image": image,
            "web": {"port": args.port, "protocol": "http"}, "folders": folders,
            "settings": [], "secrets": [], "probe": args.probe}
+    if args.generate_secret:
+        app["generatedSecrets"] = args.generate_secret
     # Validate the repository and tag before constructing a registry URL.
     plan(app)
     metadata = registry(image)
@@ -37,6 +39,8 @@ def main():
         parser.add_argument("--" + key, required=True)
     parser.add_argument("--port", required=True, type=int, help="container HTTP port")
     parser.add_argument("--folder", action="append", default=[], help="managed-name=/container/path")
+    parser.add_argument("--generate-secret", action="append", default=[], metavar="ENV_NAME",
+                        help="generate a private random value once on the appliance and retain it on removal")
     parser.add_argument("--probe", default="/")
     parser.add_argument("--output", type=Path, required=True, help="new JSON file, never overwritten")
     args = parser.parse_args()

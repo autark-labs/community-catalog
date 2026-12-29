@@ -72,6 +72,9 @@ def plan(app):
         mounts.append({"managedFolder": name, "containerPath": target})
     if set(app["settings"]) & set(app["secrets"]):
         raise ValueError("setting and secret references must be distinct")
+    generated = app.get("generatedSecrets", [])
+    if set(generated) & (set(app["settings"]) | set(app["secrets"])):
+        raise ValueError("generated names cannot overlap inputs")
     image = app["image"]
     return {
         "id": app["id"], "name": app["name"], "source": app["source"], "setup": app["setup"],
@@ -80,6 +83,7 @@ def plan(app):
         "version": image["version"], "architectures": image["architectures"],
         "web": {**app["web"], "bind": "127.0.0.1", "hostPort": "auto"},
         "privileged": False, "network": "bridge", "mounts": mounts,
+        "generatedSecrets": generated,
         "settings": app["settings"], "secretReferences": app["secrets"],
         "probe": app.get("probe"), "retainDataOnRemoval": True,
         "capabilities": dict.fromkeys(["login", "remoteAccess", "backup", "restore", "update"], "unknown"),
@@ -90,7 +94,7 @@ def require_supported(app):
     """The wider draft schema can describe capabilities not yet available in CE."""
     preview = plan(app)
     if app["settings"] or app["secrets"] or app["web"]["protocol"] != "http":
-        raise ValueError("CE currently requires HTTP and no environment or secret inputs")
+        raise ValueError("CE currently requires HTTP and no user-supplied environment or secret inputs")
     if any(f["name"] in {"config", "logs", "compose", "metadata"} for f in app["folders"]):
         raise ValueError("choose a non-reserved managed folder name")
     return preview
