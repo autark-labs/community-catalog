@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "settings": [
+    "PUID",
+    "PGID",
+    "TZ"
+  ],
+  "secrets": [],
+  "id": "medusa",
+  "name": "Medusa",
+  "description": "Organize a TV library and track episodes. Use /tv as the root folder and /downloads for incoming files. Configure any outside services separately.",
+  "probe": "/",
+  "web": {
+    "protocol": "http",
+    "port": 8081
+  },
+  "folders": [
+    {
+      "name": "state",
+      "target": "/config"
+    },
+    {
+      "name": "downloads",
+      "target": "/downloads"
+    },
+    {
+      "name": "tv",
+      "target": "/tv"
+    }
+  ],
+  "source": "https://github.com/linuxserver/docker-medusa",
+  "setup": "https://github.com/linuxserver/docker-medusa#application-setup",
+  "image": {
+    "repository": "linuxserver/medusa",
+    "version": "1.0.29",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "digest": "sha256:1c1c6fcea9a8017811c580fb8778dd5f22fc9baa9a99f71e09e5bad2a5c3b48c"
+  }
+}

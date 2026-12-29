@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "settings": [
+    "PUID",
+    "PGID",
+    "TZ"
+  ],
+  "secrets": [],
+  "id": "nzbhydra2",
+  "name": "NZBHydra 2",
+  "description": "Search multiple Usenet indexers. Add your own indexer accounts. Protect the configuration and use the dedicated downloads folder for exports.",
+  "probe": "/",
+  "web": {
+    "protocol": "http",
+    "port": 5076
+  },
+  "folders": [
+    {
+      "name": "state",
+      "target": "/config"
+    },
+    {
+      "name": "downloads",
+      "target": "/downloads"
+    }
+  ],
+  "source": "https://github.com/linuxserver/docker-nzbhydra2",
+  "setup": "https://github.com/linuxserver/docker-nzbhydra2#application-setup",
+  "image": {
+    "repository": "linuxserver/nzbhydra2",
+    "version": "9.6.0",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "digest": "sha256:d56e7f3d8346ff5a9f21bcc5c7bf958264c3454cd88648a850846e7f25309b31"
+  }
+}

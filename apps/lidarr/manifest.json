@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "settings": [
+    "PUID",
+    "PGID",
+    "TZ"
+  ],
+  "secrets": [],
+  "id": "lidarr",
+  "name": "Lidarr",
+  "description": "Organize music and track releases. Configure your own sources and use /music for the library. The downloads folder is private to this app.",
+  "probe": "/",
+  "web": {
+    "protocol": "http",
+    "port": 8686
+  },
+  "folders": [
+    {
+      "name": "state",
+      "target": "/config"
+    },
+    {
+      "name": "music",
+      "target": "/music"
+    },
+    {
+      "name": "downloads",
+      "target": "/downloads"
+    }
+  ],
+  "source": "https://github.com/linuxserver/docker-lidarr",
+  "setup": "https://github.com/linuxserver/docker-lidarr#application-setup",
+  "image": {
+    "repository": "linuxserver/lidarr",
+    "version": "3.1.6",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "digest": "sha256:a41dc107e2ef71a8f6dd4dffb0e3d996dbdf1861203198f59b8a522953d1e77d"
+  }
+}

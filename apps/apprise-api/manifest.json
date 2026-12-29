@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "settings": [
+    "PUID",
+    "PGID",
+    "TZ"
+  ],
+  "secrets": [],
+  "id": "apprise-api",
+  "name": "Apprise API",
+  "description": "Send notifications through an HTTP API. Configure your own service URLs, keep them private and back up the state and attachments folders.",
+  "probe": "/",
+  "web": {
+    "protocol": "http",
+    "port": 8000
+  },
+  "folders": [
+    {
+      "name": "state",
+      "target": "/config"
+    },
+    {
+      "name": "attachments",
+      "target": "/attachments"
+    }
+  ],
+  "source": "https://github.com/linuxserver/docker-apprise-api",
+  "setup": "https://github.com/linuxserver/docker-apprise-api#application-setup",
+  "image": {
+    "repository": "linuxserver/apprise-api",
+    "version": "2.4.0",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "digest": "sha256:ddc8156610083dc5790172b66a8b9fbdfa929f2fae9a6f029546e224899948d1"
+  }
+}

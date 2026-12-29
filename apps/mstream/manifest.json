@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "settings": [
+    "PUID",
+    "PGID",
+    "TZ"
+  ],
+  "secrets": [],
+  "id": "mstream",
+  "name": "mStream",
+  "description": "Stream music from a private library. Copy your music into the managed music folder and configure /music in the web interface. Set a password before sharing.",
+  "probe": "/",
+  "web": {
+    "protocol": "http",
+    "port": 3000
+  },
+  "folders": [
+    {
+      "name": "state",
+      "target": "/config"
+    },
+    {
+      "name": "music",
+      "target": "/music"
+    }
+  ],
+  "source": "https://github.com/linuxserver/docker-mstream",
+  "setup": "https://github.com/linuxserver/docker-mstream#application-setup",
+  "image": {
+    "repository": "linuxserver/mstream",
+    "version": "6.36.1",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "digest": "sha256:bc2a8176ffa42b1fd27e4a911b6ca32d707d3df166daa917865f465e976905df"
+  }
+}

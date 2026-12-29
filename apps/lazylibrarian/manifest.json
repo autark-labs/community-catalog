@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "settings": [
+    "PUID",
+    "PGID",
+    "TZ"
+  ],
+  "secrets": [],
+  "id": "lazylibrarian",
+  "name": "LazyLibrarian",
+  "description": "Organize ebooks and track authors. Visit /home for setup. Use /books and /downloads for this app’s own library and incoming files.",
+  "probe": "/home",
+  "web": {
+    "protocol": "http",
+    "port": 5299
+  },
+  "folders": [
+    {
+      "name": "state",
+      "target": "/config"
+    },
+    {
+      "name": "downloads",
+      "target": "/downloads"
+    },
+    {
+      "name": "books",
+      "target": "/books"
+    }
+  ],
+  "source": "https://github.com/linuxserver/docker-lazylibrarian",
+  "setup": "https://github.com/linuxserver/docker-lazylibrarian#application-setup",
+  "image": {
+    "repository": "linuxserver/lazylibrarian",
+    "version": "5af3463c-ls435",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "digest": "sha256:e3c15f4c67dc323af7c25d7c04100ac5eb241c9614b3e017a470f18df424701d"
+  }
+}

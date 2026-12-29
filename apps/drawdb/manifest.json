@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "settings": [],
+  "secrets": [],
+  "id": "drawdb",
+  "name": "drawDB",
+  "description": "Design database diagrams in a browser. Export diagrams to keep them. This standalone editor uses browser storage and has no sharing backend.",
+  "source": "https://github.com/drawdb-io/drawdb",
+  "setup": "https://github.com/drawdb-io/drawdb#readme",
+  "web": {
+    "port": 80,
+    "protocol": "http"
+  },
+  "folders": [],
+  "probe": "/",
+  "image": {
+    "repository": "drawdb-io/drawdb",
+    "version": "v1.9.0",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "digest": "sha256:8239ebdde4e23b35da2e68fc6ea158bffb6e59dad09abc7d1b1234d66ce6fbd4",
+    "registry": "ghcr.io"
+  }
+}

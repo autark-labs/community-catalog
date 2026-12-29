@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "settings": [
+    "PUID",
+    "PGID",
+    "TZ"
+  ],
+  "secrets": [],
+  "id": "sickgear",
+  "name": "SickGear",
+  "description": "Track TV series and organize episode files. Set up the private /tv and /downloads folders in the web interface. No existing media shares are mounted.",
+  "probe": "/",
+  "web": {
+    "protocol": "http",
+    "port": 8081
+  },
+  "folders": [
+    {
+      "name": "state",
+      "target": "/config"
+    },
+    {
+      "name": "tv",
+      "target": "/tv"
+    },
+    {
+      "name": "downloads",
+      "target": "/downloads"
+    }
+  ],
+  "source": "https://github.com/linuxserver/docker-sickgear",
+  "setup": "https://github.com/linuxserver/docker-sickgear#application-setup",
+  "image": {
+    "repository": "linuxserver/sickgear",
+    "version": "3.38.6",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "digest": "sha256:17f331d1bc68ce2d86d46554cd830949aeb8bf1db49c58febddb918ad925625e"
+  }
+}

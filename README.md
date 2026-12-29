@@ -22,6 +22,19 @@ For first-use instructions, open a recipe and follow its setup link. All 50 imag
 | Development and data | [Adminer](apps/adminer/manifest.json), [Pgweb](apps/pgweb/manifest.json), [Gogs](apps/gogs/manifest.json), [Docker Registry UI](apps/registry-ui/manifest.json), [Mailpit](apps/mailpit/manifest.json), [Swagger Editor](apps/swagger-editor/manifest.json), [Swagger UI](apps/swagger-ui/manifest.json), [Gotenberg](apps/gotenberg/manifest.json), [PlantUML Server](apps/plantuml/manifest.json), [Kroki](apps/kroki/manifest.json) |
 | Browser and HTTP tools | [IT-Tools](apps/it-tools/manifest.json), [OmniTools](apps/omni-tools/manifest.json), [CyberChef](apps/cyberchef/manifest.json), [go-httpbin](apps/httpbin/manifest.json), [Whoami](apps/whoami/manifest.json), [Who-Dat](apps/who-dat/manifest.json) |
 
+## Recipes requiring CE20D
+
+The following 12 recipes require a build with [provider support](OPERATIONS.md#provider-requirements). Beta.27 continues to show the original 50. Apps cannot access other apps’ media folders through these recipes.
+
+| Use | Recipes |
+| --- | --- |
+| Music, books and TV | [mStream](apps/mstream/manifest.json), [Lidarr](apps/lidarr/manifest.json), [LazyLibrarian](apps/lazylibrarian/manifest.json), [Mylar3](apps/mylar3/manifest.json), [Medusa](apps/medusa/manifest.json), [SickGear](apps/sickgear/manifest.json) |
+| Requests and indexers | [Ombi](apps/ombi/manifest.json), [NZBHydra 2](apps/nzbhydra2/manifest.json) |
+| Notifications and sharing | [Apprise API](apps/apprise-api/manifest.json), [PairDrop](apps/pairdrop/manifest.json) |
+| GitHub Container Registry | [drawDB](apps/drawdb/manifest.json), [ConvertX](apps/convertx/manifest.json) |
+
+ConvertX uses a generated signing secret. Back up its hidden `.autark-secrets.env` and the managed files folder together. drawDB keeps edits in your browser. Export diagrams to retain a copy.
+
 ## First-use examples
 
 | Recipe | First use | Host considerations |

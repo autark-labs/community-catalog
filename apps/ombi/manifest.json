@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "settings": [
+    "PUID",
+    "PGID",
+    "TZ"
+  ],
+  "secrets": [],
+  "id": "ombi",
+  "name": "Ombi",
+  "description": "Collect movie and TV requests. Complete the setup wizard and connect your existing media server. Back up the state folder.",
+  "probe": "/",
+  "web": {
+    "protocol": "http",
+    "port": 3579
+  },
+  "folders": [
+    {
+      "name": "state",
+      "target": "/config"
+    }
+  ],
+  "source": "https://github.com/linuxserver/docker-ombi",
+  "setup": "https://github.com/linuxserver/docker-ombi#application-setup",
+  "image": {
+    "repository": "linuxserver/ombi",
+    "version": "4.53.10",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "digest": "sha256:d493ea6aeeb50f92e22c6c0c9ef70b630b0b2cc7446aa999b056631bb3c115cc"
+  }
+}

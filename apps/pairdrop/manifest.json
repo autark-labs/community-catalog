@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "settings": [
+    "PUID",
+    "PGID",
+    "TZ"
+  ],
+  "secrets": [],
+  "id": "pairdrop",
+  "name": "PairDrop",
+  "description": "Transfer files directly between browsers. Both devices need a route to the service. Use HTTPS for remote access. No file storage is mounted.",
+  "probe": "/",
+  "web": {
+    "protocol": "http",
+    "port": 3000
+  },
+  "folders": [],
+  "source": "https://github.com/linuxserver/docker-pairdrop",
+  "setup": "https://github.com/linuxserver/docker-pairdrop#application-setup",
+  "image": {
+    "repository": "linuxserver/pairdrop",
+    "version": "1.11.3",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "digest": "sha256:e8b4f12dd28a89277916014e8a579b5ad94c87baec28b859ee45bbea2608021f"
+  }
+}

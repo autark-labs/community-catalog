@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "settings": [
+    "PUID",
+    "PGID",
+    "TZ"
+  ],
+  "secrets": [],
+  "id": "mylar3",
+  "name": "Mylar3",
+  "description": "Catalog comics and track issues. Set your library to /comics. The managed comics and downloads folders are private to this installation.",
+  "probe": "/",
+  "web": {
+    "protocol": "http",
+    "port": 8090
+  },
+  "folders": [
+    {
+      "name": "state",
+      "target": "/config"
+    },
+    {
+      "name": "comics",
+      "target": "/comics"
+    },
+    {
+      "name": "downloads",
+      "target": "/downloads"
+    }
+  ],
+  "source": "https://github.com/linuxserver/docker-mylar3",
+  "setup": "https://github.com/linuxserver/docker-mylar3#application-setup",
+  "image": {
+    "repository": "linuxserver/mylar3",
+    "version": "0.11.0",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "digest": "sha256:14edec2bf3f3ee2c074452f64fc40926666d0474b3d9b30e860b5616eeaf5bb8"
+  }
+}

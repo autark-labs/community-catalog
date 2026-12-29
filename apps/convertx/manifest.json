@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "settings": [
+    "PUID",
+    "PGID"
+  ],
+  "secrets": [],
+  "id": "convertx",
+  "name": "ConvertX",
+  "description": "Convert documents, images and media. Create the first account over localhost or HTTPS. Back up the managed data folder with the generated signing secret. Large conversions use significant CPU and disk.",
+  "source": "https://github.com/c4illin/convertx",
+  "setup": "https://github.com/c4illin/convertx#readme",
+  "web": {
+    "port": 3000,
+    "protocol": "http"
+  },
+  "folders": [
+    {
+      "name": "files",
+      "target": "/app/data"
+    }
+  ],
+  "probe": "/",
+  "generatedSecrets": [
+    "JWT_SECRET"
+  ],
+  "image": {
+    "repository": "c4illin/convertx",
+    "version": "v0.20.0",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "digest": "sha256:6259e0c1e063120b1ddbc6937372a83be58182b2c9dc82264f58e100907b3e51",
+    "registry": "ghcr.io"
+  }
+}
