@@ -1,4 +1,6 @@
-# Owner and maintainer guide
+# Revision 4 operations · released JSON catalog only
+
+Use this guide to operate existing installations and renew or withdraw signed snapshots. [New development](CONTRIBUTING.md) uses Compose projects.
 
 The controlled beta defaults to bundled apps. Use a CE build with hosted catalog support for automatic refresh, or approve an individual snapshot manually. Neither mode starts apps or updates installed containers automatically.
 
@@ -76,33 +78,3 @@ These options need Core beta.28 or later. Beta.27 skips recipes that request the
 - **Registry.** Leave `image.registry` absent for Docker Hub. Use `--registry ghcr.io` in the recipe helper to set it to `ghcr.io`. Keep `repository` in `owner/image` form. GHCR requires a public platform index with a numbered tag. The helper checks the digest against the index bytes using an anonymous pull token. No registry credentials or layer downloads are needed.
 - **Managed identity.** Use `--managed-user default` for `"settings": ["PUID", "PGID"]` or `--managed-user utc` for `"settings": ["PUID", "PGID", "TZ"]`. Core supplies user and group 1000 and optionally `Etc/UTC`. Confirm the image honors these settings. They do not guarantee that the entire container runs without root privileges.
 - **Storage.** A managed identity gives new recipe folders to user and group 1000. Direct access also depends on the parent directory permissions. The app can write to its mounted folders even if the server account cannot browse the app drive. Core blocks reuse of a folder owned by another user. Back up retained data before migrating ownership. Each app has its own folders. The additional container destinations are exactly `/music`, `/books`, `/tv`, `/comics`, `/downloads` and `/attachments`. Choosing the same destination for two apps does not share their data.
-
-## Stage a provider batch
-
-Use `providers.py` for new public recipes. Choose numbered tags and check the publisher and setup instructions first. The default registry is Docker Hub, including Docker Official Images under `library/`. Use `"registry": "ghcr.io"` on a batch row for a public GHCR image. The tool resolves the digest and active Linux platforms for each selected tag. It requires AMD64 for this expansion. Use the single recipe helper for a private recipe or for an update to an existing ID.
-
-Save a JSON list outside the checkout. This illustrates the input shape with example IDs. Replace the sample values with the actual project details.
-
-```json
-[
-  {
-    "id": "example", "name": "Example", "description": "Explain the first visit and storage needs.",
-    "repository": "library/example", "version": "1.2.3",
-    "source": "https://example.org/project", "setup": "https://example.org/setup",
-    "web": {"protocol": "http", "port": 8080}, "folders": [{"name": "state", "target": "/data"}]
-  },
-  {
-    "id": "sample", "name": "Sample", "description": "Explain the first visit and storage needs.",
-    "repository": "linuxserver/sample", "version": "1.2.3"
-  }
-]
-```
-
-```sh
-work=$(mktemp -d)
-python providers.py ../batch.json "$work/drafts"
-```
-
-For LinuxServer.io the tool reads the [configuration feed](https://api.linuxserver.io/api/v1/images?include_config=true) and derives the project links, single port and managed folders. Confirm HTTP and the exact tagged version manually against upstream instructions. The feed reflects current configuration. The helper can infer the complete PUID, PGID and TZ set. If a feed omits those names, check the release instructions and request the managed profile explicitly only when documented. Other required inputs, multiple ports and unfamiliar mounts need separate review. For other publishers, supply the documented web port, folders and links yourself.
-
-The output directory must be new and outside `apps/`. Rejections print the row number and give a nonzero exit status. Valid drafts remain available for inspection. Repeated IDs and image digests are skipped. Check against bundled IDs and aliases as well. Review every generated file before copying selected directories into `apps/` and running `python catalog.py --online --plans`. Staging has no signing, publishing or container execution step.

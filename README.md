@@ -1,12 +1,16 @@
-# Autark community catalog
+# Autark community projects
 
-Choose a recipe for a homelab app, propose one for everyone, or keep a Custom recipe on your own server. A recipe describes a single HTTP container. It cannot supply a command, Docker Compose file, host path, secret or public binding. Autark CE reviews the plan locally and asks the owner before queueing an install.
+CE development follows the [Compose project plan](https://github.com/autark-labs/autark-os/blob/main/docs/roadmap.md). Use a standard `compose.yaml` for services and an optional `autark.yaml` for questions. Contributors own the project settings. Autark owns validation, generic forms and lifecycle. See [contributing](CONTRIBUTING.md).
+
+## Released catalog · revision 4
+
+The following is an operational reference for existing beta users. The current publisher consumes only version 1 JSON. The Compose pilot runs separately. Do not put pilot projects in the release input directory.
 
 **Community · Use at your own risk.** A signature identifies a release publisher. It cannot prove that an image is safe or that login, startup, remote access, updates or recovery work. Keep independent backups. No recipe here is Autark Verified.
 
 ## Use the published catalog
 
-On [Autark-OS beta.28](https://github.com/autark-labs/autark-os/releases/tag/v0.9.1-beta.28), open **Discover → Community apps → Enable Community**. Filter by category, image publisher or source. Choose **Connection steps** for a server-only app when browsing remotely. See the [setup guide](https://github.com/autark-labs/autark-os/blob/main/docs/first-run.md#try-community-apps) and [update and offline behavior](OPERATIONS.md#subscribe-to-signed-updates). Nothing installs automatically.
+On [Autark-OS beta.29](https://github.com/autark-labs/autark-os/releases/tag/v0.9.1-beta.29), open **Discover → Community apps → Enable Community**. Filter by category, image publisher or source. Choose **Connection steps** for a server-only app when browsing remotely. See the [setup guide](https://github.com/autark-labs/autark-os/blob/main/docs/first-run.md#try-community-apps) and [update and offline behavior](OPERATIONS.md#subscribe-to-signed-updates). Nothing installs automatically.
 
 ## Browse the 62 recipes in revision 4
 
@@ -65,7 +69,7 @@ python catalog.py --online --preview it-tools
 The online check compares tags, digests and Linux architectures with Docker Hub and the GitHub Container Registry. CI runs that check and prints all review plans. None of these commands pull or execute images. Core chooses an available host port and binds the dashboard to loopback. Use the approved port when connecting through a server tunnel.
 
 - [Create a private app or publish a signed release](OPERATIONS.md)
-- [Contribute and maintain a recipe](CONTRIBUTING.md)
+- [Contribute a Compose project](CONTRIBUTING.md)
 - [Version 1 schema](manifest.schema.json) and [tested rejection cases](tests/test_catalog.py)
 
 Report recipe issues here with the app ID, version and redacted error. For setup and app behavior use the upstream links in the recipe. Report Autark installation defects to Core. For sensitive issues follow [Autark's private reporting guidance](https://github.com/autark-labs/autark-os/blob/main/SECURITY.md).
