@@ -4,7 +4,7 @@ CE development follows the [Compose project plan](https://github.com/autark-labs
 
 ## Released catalog · revision 4
 
-The following is an operational reference for existing beta users. The current publisher consumes only version 1 JSON. The Compose pilot runs separately. Do not put pilot projects in the release input directory.
+The following is an operational reference for existing beta users. The current publisher consumes only version 1 JSON. The development catalog lives in [projects/](projects/). Core bundles a snapshot of these 62 Compose projects. Changes here do not automatically update installed servers.
 
 **Community · Use at your own risk.** A signature identifies a release publisher. It cannot prove that an image is safe or that login, startup, remote access, updates or recovery work. Keep independent backups. No recipe here is Autark Verified.
 

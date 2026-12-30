@@ -1,6 +1,6 @@
 # Contribute a Compose project
 
-The [CE pilot](https://github.com/autark-labs/autark-os/blob/main/docs/roadmap.md) tests five project shapes before opening a new publishing channel. Keep pilot projects outside `apps/`. The signed beta catalog still reads version 1 JSON. Use [release operations](OPERATIONS.md) for maintenance, renewals and withdrawals.
+Add a directory under `projects/` with a unique lowercase ID. The [CE dashboard](https://github.com/autark-labs/autark-os/blob/main/docs/roadmap.md) bundles reviewed snapshots from this directory. The signed beta catalog still reads version 1 JSON. Use [release operations](OPERATIONS.md) for maintenance, renewals and withdrawals.
 
 ## What to supply
 
