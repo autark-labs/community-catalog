@@ -6,11 +6,11 @@ Choose a recipe for a homelab app, propose one for everyone, or keep a Custom re
 
 ## Use the published catalog
 
-Use [Autark-OS beta.27 or newer](https://github.com/autark-labs/autark-os/releases/tag/v0.9.1-beta.27) for this catalog. Follow the [setup guide](https://github.com/autark-labs/autark-os/blob/main/docs/first-run.md#try-community-apps) or set `AUTARK_CATALOG_COMMUNITY_ENABLED=true` in the backend service environment and restart the backend. Discover checks the [latest signed release](https://github.com/autark-labs/community-catalog/releases/latest) in the background. Select **All apps** and set **Source** to **Community**. Nothing installs automatically. See [update and offline behavior](OPERATIONS.md#subscribe-to-signed-updates).
+On [Autark-OS beta.28](https://github.com/autark-labs/autark-os/releases/tag/v0.9.1-beta.28), open **Discover → Community apps → Enable Community**. Filter by category, image publisher or source. Choose **Connection steps** for a server-only app when browsing remotely. See the [setup guide](https://github.com/autark-labs/autark-os/blob/main/docs/first-run.md#try-community-apps) and [update and offline behavior](OPERATIONS.md#subscribe-to-signed-updates). Nothing installs automatically.
 
-## Browse the 50 recipes in revision 3
+## Browse the 62 recipes in revision 4
 
-For first-use instructions, open a recipe and follow its setup link. All 50 images list Linux AMD64 and ARM64 builds. Nineteen recipes request managed storage. Files outside managed folders can disappear when a container is replaced. Keep browser desktops private, since access to the web port can give someone control of the entire session.
+For first-use instructions, open a recipe and follow its setup link. All 62 images list Linux AMD64 and ARM64 builds. Twenty-nine recipes request managed storage. Files outside managed folders can disappear when a container is replaced. Keep browser desktops private, since access to the web port can give someone control of the entire session.
 
 | Use | Recipes |
 | --- | --- |
@@ -22,9 +22,9 @@ For first-use instructions, open a recipe and follow its setup link. All 50 imag
 | Development and data | [Adminer](apps/adminer/manifest.json), [Pgweb](apps/pgweb/manifest.json), [Gogs](apps/gogs/manifest.json), [Docker Registry UI](apps/registry-ui/manifest.json), [Mailpit](apps/mailpit/manifest.json), [Swagger Editor](apps/swagger-editor/manifest.json), [Swagger UI](apps/swagger-ui/manifest.json), [Gotenberg](apps/gotenberg/manifest.json), [PlantUML Server](apps/plantuml/manifest.json), [Kroki](apps/kroki/manifest.json) |
 | Browser and HTTP tools | [IT-Tools](apps/it-tools/manifest.json), [OmniTools](apps/omni-tools/manifest.json), [CyberChef](apps/cyberchef/manifest.json), [go-httpbin](apps/httpbin/manifest.json), [Whoami](apps/whoami/manifest.json), [Who-Dat](apps/who-dat/manifest.json) |
 
-## Recipes requiring CE20D
+## Additional recipes for beta.28
 
-The following 12 recipes require a build with [provider support](OPERATIONS.md#provider-requirements). Beta.27 continues to show the original 50. Apps cannot access other apps’ media folders through these recipes.
+The following 12 recipes require [provider support](OPERATIONS.md#provider-requirements). Beta.27 continues to show the original 50. Apps cannot access other apps’ media folders through these recipes.
 
 | Use | Recipes |
 | --- | --- |

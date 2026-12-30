@@ -4,11 +4,11 @@ The controlled beta defaults to bundled apps. Use a CE build with hosted catalog
 
 ## Subscribe to signed updates
 
-1. Set `AUTARK_CATALOG_COMMUNITY_ENABLED=true` in the backend service environment and restart the backend. Leave `AUTARK_CATALOG_COMMUNITY_FILE` unset. A configured local file takes precedence.
+1. In beta.28 or later, choose **Discover → Community apps → Enable Community**. For beta.27 or centrally managed servers, set `AUTARK_CATALOG_COMMUNITY_ENABLED=true` in the backend service environment and restart the backend. An explicit true or false setting locks the dashboard control. A configured `AUTARK_CATALOG_COMMUNITY_FILE` takes precedence over both.
 2. Open Discover and choose **All apps**. Look for the Community source. The header shows the release status and expiry. Review any permission changes in the install plan before approving.
 3. The server checks the [latest release asset](https://github.com/autark-labs/community-catalog/releases/latest/download/community.snapshot) on startup and hourly via HTTPS. Core includes the publisher verification key. Each release is a complete signed snapshot. New versions are checked before an atomic cache replacement. Earlier revisions and different content under an existing revision are rejected.
 4. If downloading or verifying an update fails, the last trusted copy remains usable until expiry. Expiry blocks new Community installs. A revoked or removed listing disappears when a replacement is applied. Existing apps and their saved definitions stay in My Apps. Custom recipes have separate approval.
-5. To stop subscribing, remove the setting and restart the backend. No installed apps are removed.
+5. To stop subscribing, choose **Disable Community**. On a managed server, set the environment flag to false and restart the backend. No installed apps are removed.
 
 ## Create your own app
 
@@ -67,11 +67,11 @@ The signature covers the exact payload bytes. The version 1 payload contains a r
 
 After the next backend start, open Discover, select the recipe and check the source, image, storage and local port. Accept the permissions to queue it. Changed plans need fresh approval. An invalid manual source is skipped at startup. Check the backend log and verify the path, revision, expiry and trust settings. Replacing or removing a snapshot at runtime blocks new approvals from its old contents. Restart the backend to reload manually selected listings. Removing a listing leaves installed copies and their saved definitions available to My Apps.
 
-The dashboard is local to the server. To view it from a laptop with authorized SSH access, forward the displayed server port to an unused laptop port. For example, if the approved port were 21900, run `ssh -N -L 127.0.0.1:8090:127.0.0.1:21900 user@server` and open `http://127.0.0.1:8090`. Close the tunnel when finished. An app may require further setup. Export container-only data before removal. Managed folders stay on disk without an automatic checkpoint.
+Community web apps run on server loopback. In beta.28, **Connection steps** shows the port for your app. To view it from a laptop with authorized SSH access, forward the displayed server port to an unused laptop port. For example, if the approved port were 21900, run `ssh -N -L 127.0.0.1:8090:127.0.0.1:21900 user@server` and open `http://127.0.0.1:8090`. Close the tunnel when finished. An app may require further setup. Export container-only data before removal. Managed folders stay on disk without an automatic checkpoint.
 
 ## Provider requirements
 
-These options need a Core build with CE20D support. Beta.27 skips recipes that request them. It continues to load compatible entries in the same snapshot.
+These options need Core beta.28 or later. Beta.27 skips recipes that request them. It continues to load compatible entries in the same snapshot.
 
 - **Registry.** Leave `image.registry` absent for Docker Hub. Use `--registry ghcr.io` in the recipe helper to set it to `ghcr.io`. Keep `repository` in `owner/image` form. GHCR requires a public platform index with a numbered tag. The helper checks the digest against the index bytes using an anonymous pull token. No registry credentials or layer downloads are needed.
 - **Managed identity.** Use `--managed-user default` for `"settings": ["PUID", "PGID"]` or `--managed-user utc` for `"settings": ["PUID", "PGID", "TZ"]`. Core supplies user and group 1000 and optionally `Etc/UTC`. Confirm the image honors these settings. They do not guarantee that the entire container runs without root privileges.
