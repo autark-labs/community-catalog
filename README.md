@@ -1,10 +1,14 @@
 # Autark community projects
 
-CE development follows the [Compose project plan](https://github.com/autark-labs/autark-os/blob/main/docs/roadmap.md). Use a standard `compose.yaml` for services and an optional `autark.yaml` for questions. Contributors own the project settings. Autark owns validation, generic forms and lifecycle. See [contributing](CONTRIBUTING.md).
+CE development follows the [Compose project plan](https://github.com/autark-labs/autark-os/blob/development/docs/roadmap.md). Use a standard `compose.yaml` for services and an optional `autark.yaml` for questions. Contributors own the project settings. Autark owns validation, generic forms and lifecycle. See [contributing](CONTRIBUTING.md).
+
+## Compose test channel
+
+The `development` branch publishes [Compose projects](projects/) for the development build of Autark-OS. Start with the [contribution and publishing steps](CONTRIBUTING.md). No Core changes are needed for a new project that fits the existing contract.
 
 ## Released catalog · revision 4
 
-The following is an operational reference for existing beta users. The current publisher consumes only version 1 JSON. The development catalog lives in [projects/](projects/). Core bundles a snapshot of these 62 Compose projects. Changes here do not automatically update installed servers.
+The following is an operational reference for existing beta users. The signed beta publisher consumes only version 1 JSON. Its release process is separate from the Compose test channel. Changes here do not automatically update installed servers.
 
 **Community · Use at your own risk.** A signature identifies a release publisher. It cannot prove that an image is safe or that login, startup, remote access, updates or recovery work. Keep independent backups. No recipe here is Autark Verified.
 
