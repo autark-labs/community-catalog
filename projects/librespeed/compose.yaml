@@ -1,0 +1,14 @@
+services:
+  speedtest:
+    image: docker.io/linuxserver/librespeed@sha256:fa0ce663af2ecef06c143db770c9f46c60738c64bd9cc98ea36018fff841012a
+    ports:
+      - 127.0.0.1:${HOST_PORT}:80
+    volumes:
+      - config:/config
+    environment:
+      TZ: ${ZONE}
+      PUID: '1000'
+      PGID: '1000'
+      PASSWORD: ${RESULTS_PASSWORD}
+volumes:
+  config: {}

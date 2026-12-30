@@ -1,0 +1,17 @@
+name: LibreSpeed
+category: Monitoring
+description: >-
+  Measure network speed between your browser and this server. Tests can use all
+  available bandwidth. Keep the test page private. The results dashboard uses
+  a separate generated password.
+guide: https://github.com/linuxserver/docker-librespeed/blob/v6.3.1-ls301/README.md#application-setup
+source: Community
+web: speedtest
+configuration:
+  - key: ZONE
+    label: Time zone
+    type: text
+    default: Etc/UTC
+  - key: RESULTS_PASSWORD
+    label: Results dashboard password
+    type: secret
